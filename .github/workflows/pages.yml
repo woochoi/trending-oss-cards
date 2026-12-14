@@ -1,0 +1,44 @@
+name: pages
+# 결과 화면(GitHub Pages) 배포: 첫 화면(상태·승인 대기) + 실행 리포트(trace·비용) + 카드뉴스 보기.
+# daily·approve 가 끝날 때 호출되고, 수동 실행·main 푸시로도 돈다.
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["runs/**", "episodes/**", "work_items.json", "tools/build_site.py", "tools/report_run.py"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}   # 호출한 워크플로가 방금 푸시한 결과까지 포함
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 사이트 만들기
+        run: python3 tools/build_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

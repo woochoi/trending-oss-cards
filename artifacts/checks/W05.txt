@@ -1,0 +1,4 @@
+[W05] PNG 렌더·실행 리포트 — 산출물: runs/261214/report.html
+  PASS  exists: runs/261214/report.html
+  PASS  command `python3 tools/check_stage.py render` → exit 0 PASS 렌더 기록: 모든 카드 정상 (실패·넘침·폰트 실패 없음) | PASS report.html 이 모든 PNG 를 보여 줌 | == render (261214): PASS
+  PASS  review: APPROVE 리뷰 확인

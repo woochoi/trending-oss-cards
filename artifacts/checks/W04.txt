@@ -1,0 +1,6 @@
+[W04] 카드 원고·HTML 작성 — 산출물: episodes/261214_oss-trending/content.md
+  PASS  sections: 모두 있음
+  PASS  no_placeholders: 없음
+  PASS  forbidden: 없음
+  PASS  command `python3 tools/check_stage.py cards` → exit 0 PASS 보류 레포 카드에 '주의' 배지 | PASS content.md '## 출처' 에 선정 레포 URL 전부 | == cards (261214): PASS
+  PASS  review: APPROVE 리뷰 확인

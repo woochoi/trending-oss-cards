@@ -1,0 +1,50 @@
+[
+ {
+  "repo": "erkamyaman/rust-anything",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "기존 앱을 Rust로 옮길 때 원본 동작을 녹화해 비교하는 Claude Code 스킬이라 이식 작업에만 쓸 수 있고, 패킷상 열린 bug 라벨이 7개이며 최근 열린 이슈에 언어별 검사 누락 보고가 이어진다."
+ },
+ {
+  "repo": "EL4CTEO/fast-anything",
+  "fit": "적합",
+  "issue_risk": "낮음",
+  "note": "느린 명령을 프로파일링하고 비공개 사본에서 개선을 검증하는 CLI·MCP 서버·Claude Code 플러그인이라 백엔드 작업에 바로 쓸 수 있고, 패킷의 열린 bug 라벨은 0개이며 최근 이슈 8건 중 7건이 닫혔고 사칭 도메인(fast-anything.com)이 악성코드를 배포한다는 경고 이슈가 있어 공식 npm 패키지 출처만 써야 한다."
+ },
+ {
+  "repo": "nexu-io/opengame",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "CLAUDE.md·AGENTS.md·.mcp.json과 외부 에이전트가 쓰는 MCP 도구 구조는 참고할 만하지만 핵심 용도는 게임·영상 제작이고, 최근 이슈 8건 중 에이전트 연결 관련 열린 이슈가 여러 건이며 README 본문은 OpenMotion이고 별 배지는 html-anything 링크라 레포 정체는 확인 필요다."
+ },
+ {
+  "repo": "qianyiai/KuroCat",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "README에 AI 에이전트 작업 진행을 보여 주는 MCP 연동이 부가 기능으로 있으나 본체는 데스크톱 타이핑 고양이 앱이라 단어만 겹칠 가능성이 있고, 최근 열린 이슈에 5.2.4 버전 백신 탐지 신고(오탐 여부는 패킷에 근거 없음)와 상태 저장 시 이전 파일을 휴지통으로 보내는 문제가 있으며 CLAUDE.md와 테스트가 없다."
+ },
+ {
+  "repo": "clipy-recorder/clipy",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "Claude Code 플러그인(/plugin install watch@clipy)으로 화면 녹화와 대화 기록을 에이전트에 넘기는 부품은 쓸 만하지만, 열린 bug 라벨 21개와 STT·ffmpeg 변환 관련 열린 버그 이슈가 최근 목록에 보인다."
+ },
+ {
+  "repo": "morluto/rea",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "코딩 에이전트가 앱·바이너리를 분석하게 하는 MCP 연동 도구라 일부만 겹치며, 열린 bug 라벨 31개가 있고 최근 이슈 중 보안 이슈와 덮어쓰기 데이터 손실 버그는 닫힌 상태로 나오지만 당일 닫힘 여부는 패킷에 근거가 없다."
+ },
+ {
+  "repo": "affaan-m/ECC",
+  "fit": "적합",
+  "issue_risk": "중간",
+  "note": "Claude Code·Codex용 스킬·훅·메모리·보안을 묶은 에이전트 하네스이고 CLAUDE.md·AGENTS.md가 있으나, 패킷상 열린 bug 라벨이 18개이고 최근 이슈에 훅·워크플로 관련 열린 버그가 포함돼 있다."
+ },
+ {
+  "repo": "mikutyan4/P-Accept",
+  "fit": "부적합",
+  "issue_risk": "중간",
+  "note": "논문 채택확률을 평가하는 스킬이라 내 Claude Code·MCP·백엔드 작업과 겹치지 않고, 패킷의 최근 열린 이슈 8건은 카탈로그·블라인딩·점수 캐시·영수증 표기 문제이며 카탈로그 재생성 시 MICCAI 파일이 삭제된다는 이슈가 있고 CLAUDE.md/AGENTS.md는 없다."
+ }
+]

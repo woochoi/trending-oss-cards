@@ -1,0 +1,27 @@
+name: ci
+# 결정적 검사 자체 확인 (API 키 없이): selftest(픽스처에 결함을 넣고 check_stage 가 모두 잡는지), 하네스 점검, 문법
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 문법
+        run: python3 -m py_compile tools/*.py scripts/*.py scripts/hooks/*.py
+      - name: selftest (결정적 검사 36개)
+        run: python3 tools/selftest.py
+      - name: 하네스 점검
+        run: python3 scripts/harness_doctor.py
+      - name: 사이트 빌드 시험
+        run: python3 tools/build_site.py && test -f _site/index.html

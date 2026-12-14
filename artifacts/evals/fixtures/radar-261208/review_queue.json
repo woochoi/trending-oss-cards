@@ -1,0 +1,34 @@
+[
+ {
+  "repo": "erkamyaman/rust-anything",
+  "packet": "packets/erkamyaman__rust-anything.md"
+ },
+ {
+  "repo": "EL4CTEO/fast-anything",
+  "packet": "packets/EL4CTEO__fast-anything.md"
+ },
+ {
+  "repo": "nexu-io/opengame",
+  "packet": "packets/nexu-io__opengame.md"
+ },
+ {
+  "repo": "morluto/rea",
+  "packet": "packets/morluto__rea.md"
+ },
+ {
+  "repo": "affaan-m/ECC",
+  "packet": "packets/affaan-m__ECC.md"
+ },
+ {
+  "repo": "stablyai/orca",
+  "packet": "packets/stablyai__orca.md"
+ },
+ {
+  "repo": "sybil-solutions/inference-optimisation-skill",
+  "packet": "packets/sybil-solutions__inference-optimisation-skill.md"
+ },
+ {
+  "repo": "yetone/magpie",
+  "packet": "packets/yetone__magpie.md"
+ }
+]

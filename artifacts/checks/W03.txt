@@ -1,0 +1,5 @@
+[W03] 판정·Top N 선정·기획 — 산출물: runs/261214/plan.md
+  PASS  sections: 모두 있음
+  PASS  no_placeholders: 없음
+  PASS  command `python3 tools/check_stage.py plan` → exit 0 PASS 선정 표의 판정·증가량 = candidates.json | PASS '## 카드 구성' 절 존재 | == plan (261214): PASS
+  PASS  review: APPROVE 리뷰 확인

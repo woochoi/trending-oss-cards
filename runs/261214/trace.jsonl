@@ -1,0 +1,100 @@
+{"ts": "2026-12-14T15:52:11+09:00", "cycle": "261214", "step": "W01", "tool": "oss_radar.collect", "why": "오늘 주기 수집·스캔", "status": "ok", "summary": "풀 1329 · 평가 25 · 드릴다운 큐 8 · 이력 끊김", "duration_ms": 966514}
+{"ts": "2026-12-14T15:53:17+09:00", "cycle": "261214", "step": "W01", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W01(수집·스캔)이 `work_gate.py verify W01` 통과로 done 처리됐습니다(주기 261214). 수집은 다시 돌리지 않고, 오늘 15:52에 이미 끝나 있던 결과로 검사했습니다.\n\n- **수집 결과:** 수집은 정상 종료(exit 0)했고 967초 걸렸습니다. 후보", "duration_ms": 64762, "cost_usd": 0.7285102000000001, "turns": 14}
+{"ts": "2026-12-14T15:54:55+09:00", "cycle": "261214", "step": "W02", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W02는 병합 단계에서 막혔고, `agent_review.json`은 아직 만들어지지 않았어. `python3 tools/radar_step.py merge-review` 명령이 무인 실행 권한에서 거부됐어. 내가 직접 합쳐 쓰면 도구의 빠짐·중복 검사를 건너뛰게 되니까 그렇게 하지 않", "duration_ms": 26371, "cost_usd": 1.2285313999999998, "turns": 7}
+{"ts": "2026-12-14T15:55:25+09:00", "cycle": "261214", "step": "W02", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W02 is blocked at the same step as last time, so I stopped there. It is not verified and not waiting for approval. I kept the cycle at 261214.\n\n**What I checked", "duration_ms": 29127, "cost_usd": 0.5815781999999998, "turns": 14}
+{"ts": "2026-12-14T15:55:48+09:00", "cycle": "261214", "step": "W02", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W02는 이번에도 같은 지점에서 막혔고, verify까지 가지 못했습니다.\n\n- **진행된 것:** 주기는 261214 그대로 썼습니다. 4묶음 드릴다운 결과(`runs/261214/radar/review_parts/1~4.json`, 큐 8개)는 이전 실행분이 그대로 남아 있어서 다시", "duration_ms": 23010, "cost_usd": 0.47581100000000004, "turns": 9}
+{"ts": "2026-12-14T15:56:15+09:00", "cycle": "261214", "step": "W02", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W02는 이번에도 끝내지 못했습니다. 4회차 무인 실행도 이전 세 번과 같은 단계에서 멈췄습니다.\n\n- **현재 상태:** 주기 261214, W02는 active입니다. 드릴다운 결과 파일 `runs/261214/radar/review_parts/1~4.json`(큐 8개)은 그대로 ", "duration_ms": 25829, "cost_usd": 0.4886104, "turns": 10}
+{"ts": "2026-12-14T16:10:18+09:00", "cycle": "261214", "step": "W02", "tool": "radar_step.merge-review", "why": "", "status": "ok", "summary": "묶음 4개 → 8건"}
+{"ts": "2026-12-14T16:10:20+09:00", "cycle": "261214", "step": "W02", "tool": "merge-review", "why": "review_parts 1~4 병합", "status": "ok", "summary": "agent_review.json 8건 (묶음 4개)"}
+{"ts": "2026-12-14T16:12:23+09:00", "cycle": "261214", "step": "W02", "tool": "verify", "why": "리뷰 반려 반영", "status": "ok", "summary": "반려 (F1~F3 사실 불일치) → 라운드 2 reset-parts"}
+{"ts": "2026-12-14T16:12:48+09:00", "cycle": "261214", "step": "W02", "tool": "drilldown", "why": "패킷 판정(라운드2, F1·F5 반영)", "status": "ok", "summary": "레포 2개 재작업: 적합 1·부분 0·부적합 1"}
+{"ts": "2026-12-14T16:12:50+09:00", "cycle": "261214", "step": "W02", "tool": "radar_step.merge-review", "why": "", "status": "ok", "summary": "묶음 4개 → 8건"}
+{"ts": "2026-12-14T16:12:58+09:00", "cycle": "261214", "step": "W02", "tool": "radar_step.merge-review", "why": "", "status": "ok", "summary": "묶음 4개 → 8건"}
+{"ts": "2026-12-14T16:12:58+09:00", "cycle": "261214", "step": "W02", "tool": "merge-review", "why": "반려 반영 후 재병합", "status": "ok", "summary": "라운드2 병합 8건, precheck PASS"}
+{"ts": "2026-12-14T16:14:03+09:00", "cycle": "261214", "step": "W02", "tool": "verify", "why": "라운드 2 재리뷰 통과", "status": "ok", "summary": "APPROVE → awaiting_approval"}
+{"ts": "2026-12-14T16:14:12+09:00", "cycle": "261214", "step": "W02", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W02 통과했고 사람 승인① 대기에서 멈췄습니다. 첫 리뷰는 반려됐고, 2라운드에서 고쳐 통과했습니다.\n\n[승인 요청] W02 에이전트 드릴다운\n- 결과물: `runs/261214/radar/agent_review.json` (8개 레포 판정)\n- 검사: 3/3 PASS, 리뷰: APP", "duration_ms": 85872, "cost_usd": 2.4445818999999993, "turns": 11}
+{"ts": "2026-12-14T16:14:12+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 15줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:21:08+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 16줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:23:25+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 17줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:39:21+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 18줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:41:33+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 19줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:42:57+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 20줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:43:33+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 21줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:45:26+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 22줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:46:44+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 23줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:46:50+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 24줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:46:58+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 25줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:49:03+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 26줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:49:31+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 27줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:49:50+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 28줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:53:38+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 29줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:54:45+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 30줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T16:59:53+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 31줄, 비용 기록 6건, 카드 0장)"}
+{"ts": "2026-12-14T17:04:19+09:00", "cycle": "261214", "step": "W03", "tool": "oss_radar.finalize", "why": "사람 승인① 이후 판정 확정", "status": "ok", "summary": "편입 후보 5 · 보류 7 · 관찰 9 · 차단 3 · 제외 1", "duration_ms": 56}
+{"ts": "2026-12-14T17:04:56+09:00", "cycle": "261214", "step": "W03", "tool": "select", "why": "gain_1d 전부 null, stars_per_day 순 정렬 / 8장 구성", "status": "ok", "summary": "Top4 선정: rea, ponytail, ECC, orca (편입2·관찰2), precheck PASS"}
+{"ts": "2026-12-14T17:07:47+09:00", "cycle": "261214", "step": "W03", "tool": "select", "why": "", "status": "ok", "summary": "round2: +7일 기준 재정렬, sleepytoken·geminidock·prompt-and-agent-engineering·fast-anything 선정, trading·Plumb 제외 사유 기록"}
+{"ts": "2026-12-14T17:10:38+09:00", "cycle": "261214", "step": "W03", "tool": "work_gate", "why": "W03 완료 판정", "status": "ok", "summary": "verify PASS (3라운드, APPROVE)"}
+{"ts": "2026-12-14T17:10:49+09:00", "cycle": "261214", "step": "W03", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W03(판정·Top N 선정·기획)은 끝났습니다. 독립 리뷰가 세 번째 라운드에서 APPROVE를 냈고, `work_gate.py verify W03`이 PASS해서 상태가 done으로 바뀌었습니다. 재작업 한도가 3라운드라 마지막 라운드에서 통과했습니다.\n\n**선정 결과 (`runs/", "duration_ms": 436258, "cost_usd": 2.6325663000000015, "turns": 26}
+{"ts": "2026-12-14T17:11:14+09:00", "cycle": "261214", "step": "W04", "tool": "planner", "why": "1단계 계약", "status": "ok", "summary": "계약 artifacts/contracts/W04.md 작성"}
+{"ts": "2026-12-14T17:14:08+09:00", "cycle": "261214", "step": "W04", "tool": "write", "why": "카드 작성", "status": "ok", "summary": "카드 8장(01-cover~08-cta)+content.md, 레포 sleepytoken·geminidock·prompt-and-agent-engineering·fast-anything"}
+{"ts": "2026-12-14T17:14:08+09:00", "cycle": "261214", "step": "W04", "tool": "check_stage", "why": "숫자·구조 확인", "status": "ok", "summary": "cards PASS, precheck W04 FAIL 0 (review INFO)"}
+{"ts": "2026-12-14T17:14:15+09:00", "cycle": "261214", "step": "W04", "tool": "card-writer", "why": "2단계 작성", "status": "ok", "summary": "카드 8장+content.md 작성, precheck FAIL 0"}
+{"ts": "2026-12-14T17:15:11+09:00", "cycle": "261214", "step": "W04", "tool": "work_gate", "why": "4·5단계", "status": "ok", "summary": "reviewer APPROVE(낮음 2건), verify PASS → done"}
+{"ts": "2026-12-14T17:15:24+09:00", "cycle": "261214", "step": "W04", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W04(카드 원고·HTML 작성)를 끝냈고 `work_gate.py verify W04` 가 통과했습니다. 반려 없이 한 번에 통과했습니다.\n\n- **진행 순서:** planner 가 계약(`artifacts/contracts/W04.md`)을 쓰고, card-writer 가 카드와 원", "duration_ms": 274276, "cost_usd": 2.0173126000000003, "turns": 15}
+{"ts": "2026-12-14T17:16:08+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "8/8 정상", "duration_ms": 6800}
+{"ts": "2026-12-14T17:16:13+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "W04 카드 HTML 8장을 1080x1350 PNG 로 렌더", "status": "ok", "summary": "8/8 PNG 렌더 정상, runs/261214/render.json 기록"}
+{"ts": "2026-12-14T17:16:25+09:00", "cycle": "261214", "step": "W05", "tool": "read_png", "why": "루브릭 5 카드별 렌더 결과 확인", "status": "ok", "summary": "PNG 8장 육안 확인: 잘림·오버플로·스크롤·폰트 깨짐 없음. 04·05·06 에서 한글 단어 중간 줄바꿈(keep-all 미적용) 관찰, W04 보고 대상"}
+{"ts": "2026-12-14T17:16:27+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 46줄, 비용 기록 8건, 카드 8장)"}
+{"ts": "2026-12-14T17:16:29+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "trace·비용·썸네일 실행 리포트", "status": "ok", "summary": "runs/261214/report.html 생성"}
+{"ts": "2026-12-14T17:16:31+09:00", "cycle": "261214", "step": "W05", "tool": "check_stage", "why": "렌더 단계 결정적 검사", "status": "ok", "summary": "render PASS 14/14"}
+{"ts": "2026-12-14T17:16:33+09:00", "cycle": "261214", "step": "W05", "tool": "check_deliverable", "why": "산출물 계약 확인", "status": "ok", "summary": "W05 deliverable PASS (report.html 존재, check_stage render exit 0)"}
+{"ts": "2026-12-14T17:18:26+09:00", "cycle": "261214", "step": "W05", "tool": "claude -p (orchestrator)", "why": "run_daily 루프", "status": "ok", "summary": "W05는 verify를 통과해 지금 사람 승인② 대기 중입니다. 인스타그램 게시는 승인 뒤에 사람이 합니다.\n\n**[승인 요청] W05 PNG 렌더·실행 리포트**\n- **결과물:**\n  - `episodes/261214_oss-trending/images/` 아래 PNG 8장 (01-", "duration_ms": 181184, "cost_usd": 1.7070266000000005, "turns": 14}
+{"ts": "2026-12-14T17:18:26+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 51줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T17:26:44+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 52줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T17:32:56+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 53줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T17:42:03+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 2004}
+{"ts": "2026-12-14T17:42:05+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1764}
+{"ts": "2026-12-14T17:42:17+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1745}
+{"ts": "2026-12-14T17:42:18+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 57줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T17:43:57+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 58줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T17:49:09+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "8/8 정상", "duration_ms": 6822}
+{"ts": "2026-12-14T17:49:10+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 60줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T18:08:10+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "8/8 정상", "duration_ms": 6784}
+{"ts": "2026-12-14T18:08:10+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 62줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T18:17:31+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 63줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T18:20:50+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 64줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T18:25:11+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 65줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T18:25:58+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 66줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T18:30:55+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1939}
+{"ts": "2026-12-14T18:30:55+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 68줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:15:46+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1958}
+{"ts": "2026-12-14T19:15:49+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 70줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:17:14+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 71줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:18:16+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "8/8 정상", "duration_ms": 6539}
+{"ts": "2026-12-14T19:19:49+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 73줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:20:47+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1742}
+{"ts": "2026-12-14T19:20:52+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1733}
+{"ts": "2026-12-14T19:20:53+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1734}
+{"ts": "2026-12-14T19:20:55+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1736}
+{"ts": "2026-12-14T19:22:34+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 78줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:23:26+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1936}
+{"ts": "2026-12-14T19:23:28+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1726}
+{"ts": "2026-12-14T19:23:29+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1743}
+{"ts": "2026-12-14T19:23:31+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1777}
+{"ts": "2026-12-14T19:23:44+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1733}
+{"ts": "2026-12-14T19:25:10+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 84줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:30:56+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1938}
+{"ts": "2026-12-14T19:30:56+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 86줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:32:14+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 87줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:35:36+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1966}
+{"ts": "2026-12-14T19:35:38+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1732}
+{"ts": "2026-12-14T19:35:40+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1729}
+{"ts": "2026-12-14T19:35:41+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1768}
+{"ts": "2026-12-14T19:37:09+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 92줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:39:22+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 93줄, 비용 기록 9건, 카드 8장)"}
+{"ts": "2026-12-14T19:42:07+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1962}
+{"ts": "2026-12-14T19:42:09+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1734}
+{"ts": "2026-12-14T19:42:11+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1746}
+{"ts": "2026-12-14T19:42:12+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1745}
+{"ts": "2026-12-14T19:42:14+09:00", "cycle": "261214", "step": "W05", "tool": "render_png", "why": "카드 HTML → PNG", "status": "ok", "summary": "1/1 정상", "duration_ms": 1750}
+{"ts": "2026-12-14T19:43:42+09:00", "cycle": "261214", "step": "W05", "tool": "report_run", "why": "", "status": "ok", "summary": "리포트 생성 (trace 99줄, 비용 기록 9건, 카드 8장)"}

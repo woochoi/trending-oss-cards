@@ -1,0 +1,180 @@
+{
+  "wip_limit": 1,
+  "items": [
+    {
+      "id": "W01",
+      "title": "수집·스캔 (collect)",
+      "behavior": "python3 tools/radar_step.py collect 로 오늘 주기의 runs/{cycle}/radar/ 에 수집·별 증가량·SkillSpector 스캔·드릴다운 패킷을 만든다. 전날 history.json 을 자동으로 이어받고, 못 받으면 '이력 끊김'을 기록한다",
+      "deliverable": "runs/{cycle}/radar/review_queue.json",
+      "depends_on": [],
+      "recurring": true,
+      "review_required": false,
+      "human_approval": false,
+      "checks": [
+        {
+          "type": "json_valid"
+        },
+        {
+          "type": "command",
+          "run": "python3 tools/check_stage.py collect",
+          "timeout": 120
+        }
+      ],
+      "state": "done",
+      "started_at": "2026-12-14T15:52:21",
+      "evidence": {
+        "verified_at": "2026-12-14T15:53:01",
+        "commit": null,
+        "cycle": "261214",
+        "summary": "checks 2 PASS"
+      }
+    },
+    {
+      "id": "W02",
+      "title": "에이전트 드릴다운",
+      "behavior": "review_queue.json 의 패킷(최대 8개)을 rules/verify.md 드릴다운 기준으로 읽고 runs/{cycle}/radar/agent_review.json 을 [{repo, fit, issue_risk, note}] 로 쓴다. 근거는 패킷에서만",
+      "deliverable": "runs/{cycle}/radar/agent_review.json",
+      "depends_on": [
+        "W01"
+      ],
+      "recurring": true,
+      "review_required": true,
+      "human_approval": true,
+      "checks": [
+        {
+          "type": "json_valid"
+        },
+        {
+          "type": "command",
+          "run": "python3 tools/check_stage.py drilldown",
+          "timeout": 60
+        }
+      ],
+      "state": "done",
+      "started_at": "2026-12-14T15:53:29",
+      "evidence": {
+        "verified_at": "2026-12-14T16:13:56",
+        "commit": null,
+        "cycle": "261214",
+        "summary": "checks 2 PASS, review APPROVE",
+        "approved_by": "woochoi",
+        "approved_at": "2026-12-14T16:51:17"
+      }
+    },
+    {
+      "id": "W03",
+      "title": "판정·Top N 선정·기획",
+      "behavior": "python3 tools/radar_step.py finalize 를 실행한 뒤 candidates.json 에서 편입 후보·관찰(보류는 주의 표기) 중 별 증가량·관련도 순으로 3~5개를 골라 runs/{cycle}/plan.md 에 선정 표·카드 구성(표지/레포 카드/정리·CTA)·카드별 핵심 메시지를 쓴다",
+      "deliverable": "runs/{cycle}/plan.md",
+      "depends_on": [
+        "W02"
+      ],
+      "recurring": true,
+      "review_required": true,
+      "human_approval": false,
+      "checks": [
+        {
+          "type": "sections",
+          "required": [
+            "선정",
+            "카드 구성"
+          ]
+        },
+        {
+          "type": "no_placeholders"
+        },
+        {
+          "type": "command",
+          "run": "python3 tools/check_stage.py plan",
+          "timeout": 60
+        }
+      ],
+      "state": "done",
+      "started_at": "2026-12-14T17:03:37",
+      "evidence": {
+        "verified_at": "2026-12-14T17:10:26",
+        "commit": null,
+        "cycle": "261214",
+        "summary": "checks 3 PASS, review APPROVE"
+      }
+    },
+    {
+      "id": "W04",
+      "title": "카드 원고·HTML 작성",
+      "behavior": "plan.md 와 inputs/design/ 을 기준으로 episodes/{cycle}_oss-trending/ 에 카드 HTML 6~8장(NN-slug.html, 1080×1350)과 content.md(카드별 원고·인스타 캡션·해시태그·출처)를 만든다. 가장 비슷한 예시 카드를 복사해 내용만 바꾼다",
+      "deliverable": "episodes/{cycle}_oss-trending/content.md",
+      "depends_on": [
+        "W03"
+      ],
+      "recurring": true,
+      "review_required": true,
+      "human_approval": false,
+      "checks": [
+        {
+          "type": "sections",
+          "required": [
+            "카드",
+            "캡션",
+            "출처"
+          ]
+        },
+        {
+          "type": "no_placeholders"
+        },
+        {
+          "type": "forbidden",
+          "phrases": [
+            "확인 필요",
+            "lorem",
+            "예시 레포"
+          ]
+        },
+        {
+          "type": "command",
+          "run": "python3 tools/check_stage.py cards",
+          "timeout": 60
+        }
+      ],
+      "state": "done",
+      "started_at": "2026-12-14T17:11:22",
+      "evidence": {
+        "verified_at": "2026-12-14T17:15:09",
+        "commit": null,
+        "cycle": "261214",
+        "summary": "checks 4 PASS, review APPROVE"
+      }
+    },
+    {
+      "id": "W05",
+      "title": "PNG 렌더·실행 리포트",
+      "behavior": ".venv/bin/python tools/render_png.py 로 카드마다 images/NN-slug.png(1080×1350)를 만들고, python3 tools/report_run.py 로 runs/{cycle}/report.html(trace·비용·썸네일)을 만든다. 렌더된 PNG 를 직접 열어 잘림·오버플로를 확인한다",
+      "deliverable": "runs/{cycle}/report.html",
+      "depends_on": [
+        "W04"
+      ],
+      "recurring": true,
+      "review_required": true,
+      "human_approval": true,
+      "checks": [
+        {
+          "type": "exists"
+        },
+        {
+          "type": "command",
+          "run": "python3 tools/check_stage.py render",
+          "timeout": 60
+        }
+      ],
+      "state": "done",
+      "started_at": "2026-12-14T17:15:29",
+      "evidence": {
+        "verified_at": "2026-12-14T17:18:10",
+        "commit": null,
+        "cycle": "261214",
+        "summary": "checks 2 PASS, review APPROVE",
+        "approved_by": "woochoi",
+        "approved_at": "2026-12-14T17:32:56"
+      }
+    }
+  ]
+}

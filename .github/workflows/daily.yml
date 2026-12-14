@@ -1,0 +1,69 @@
+name: daily
+# 매일 07:00(한국 시간) 또는 수동 실행: 주기 준비 → W01 수집 → W02 드릴다운 → 승인①(W02)에서 멈춤.
+# 결과(runs/·episodes/·work_items.json 등)를 레포에 커밋하고 GitHub Pages 를 갱신한다.
+# 승인은 approve 워크플로(사람)로 한다. 에이전트는 approve 를 실행할 수 없다(보호 훅·settings deny).
+on:
+  schedule:
+    - cron: "0 22 * * *"   # UTC 22:00 = KST 07:00
+  workflow_dispatch:
+    inputs:
+      cycle:
+        description: "주기 YYMMDD (비우면 오늘, 한국 시간). 승인 뒤 이어가기·재시도에 사용"
+        required: false
+        default: ""
+      force_new_cycle:
+        description: "끝나지 않은 이전 주기를 버리고 새 주기 시작"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: harness-state   # 상태 파일을 쓰는 워크플로는 한 번에 하나만
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: macos-latest
+    timeout-minutes: 150   # 수집 약 30분 + 에이전트 루프 상한 90분(run_daily --limit-min) + 설치
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      RADAR_GITHUB_TOKEN: ${{ secrets.RADAR_GITHUB_TOKEN || github.token }}
+      TZ: Asia/Seoul
+      CYCLE: ${{ inputs.cycle }}
+      FORCE: ${{ inputs.force_new_cycle && '--force-new-cycle' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: API 키 확인
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::ANTHROPIC_API_KEY 시크릿이 없습니다 — Settings → Secrets and variables → Actions 에 추가하세요"; exit 1
+          fi
+      - uses: ./.github/actions/setup
+      - name: 환경 점검
+        run: python3 tools/check_env.py
+      - name: 에이전트 루프 (run_daily)
+        id: loop
+        continue-on-error: true
+        run: python3 tools/run_daily.py $CYCLE $FORCE
+      - name: 실행 요약 (Actions 화면)
+        if: always()
+        run: python3 tools/ci_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - name: 결과 커밋
+        if: always()
+        run: |
+          git add -A runs episodes artifacts work_items.json harness.json PROGRESS.md || true
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "daily: $(python3 -c 'import json;print(json.load(open("harness.json")).get("current_cycle",""))') 실행 결과 [skip ci]"
+          git push
+      - name: 루프 결과 반영
+        if: steps.loop.outcome == 'failure'
+        run: echo "::error::run_daily 가 비정상 종료했습니다 — 위 '에이전트 루프' 로그와 실행 요약을 확인하세요" && exit 1
+
+  pages:
+    needs: run
+    if: always()
+    uses: ./.github/workflows/pages.yml

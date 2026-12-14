@@ -1,0 +1,1 @@
+{"rows": [{"date": "2026-12-08", "pool": 1319, "evaluated": 25, "scanned": 24, "reviewed": 8, "편입 후보": 3, "보류": 5, "관찰": 5, "차단": 10, "제외": 2}], "meta": [{"label": "입력", "value": "GitHub 검색 API 풀 1319개(별 수 일별 기록, 2026-12-08부터) · 얕은 클론 · SkillSpector --no-llm · 에이전트 드릴다운 8건"}, {"label": "실행일(KST)", "value": "2026-12-08"}]}

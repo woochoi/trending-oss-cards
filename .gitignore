@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.tmp
+.venv/
+_site/
+runs/*/agent_logs/
+runs/*/radar/review_parts/

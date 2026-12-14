@@ -1,0 +1,39 @@
+name: harness-setup
+description: 하네스 실행 환경 — Python, SkillSpector(보안 스캔), Claude Code CLI, PNG 렌더용 Playwright(.venv)
+inputs:
+  with-agent:
+    description: Claude Code CLI 와 Playwright 까지 설치할지 (W02~W05 에이전트 단계에 필요)
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: SkillSpector (W01 보안 스캔)
+      shell: bash
+      run: brew install skillspector && skillspector --version || true
+    - name: Claude Code CLI (W02~W05 에이전트 루프)
+      if: inputs.with-agent == 'true'
+      shell: bash
+      run: npm install -g @anthropic-ai/claude-code && claude --version
+    - name: Playwright 캐시
+      if: inputs.with-agent == 'true'
+      uses: actions/cache@v4
+      with:
+        path: |
+          .venv
+          ~/Library/Caches/ms-playwright
+        key: playwright-${{ runner.os }}-${{ runner.arch }}-v1
+    - name: Playwright (W05 PNG 렌더)
+      if: inputs.with-agent == 'true'
+      shell: bash
+      run: |
+        [ -x .venv/bin/python ] || python3 -m venv .venv
+        .venv/bin/pip install -q playwright
+        .venv/bin/playwright install chromium
+    - name: git 작성자
+      shell: bash
+      run: |
+        git config user.name "harness-bot"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

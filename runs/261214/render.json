@@ -1,0 +1,93 @@
+{
+ "cycle": "261214",
+ "cards": [
+  {
+   "file": "01-cover.html",
+   "png": "episodes/261214_oss-trending/images/01-cover.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 1115
+  },
+  {
+   "file": "02-hook.html",
+   "png": "episodes/261214_oss-trending/images/02-hook.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 716
+  },
+  {
+   "file": "03-repo-sleepytoken.html",
+   "png": "episodes/261214_oss-trending/images/03-repo-sleepytoken.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 1122
+  },
+  {
+   "file": "04-repo-geminidock.html",
+   "png": "episodes/261214_oss-trending/images/04-repo-geminidock.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 1087
+  },
+  {
+   "file": "05-repo-prompt-and-agent-engineering.html",
+   "png": "episodes/261214_oss-trending/images/05-repo-prompt-and-agent-engineering.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 1071
+  },
+  {
+   "file": "06-repo-fast-anything.html",
+   "png": "episodes/261214_oss-trending/images/06-repo-fast-anything.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 1066
+  },
+  {
+   "file": "07-summary.html",
+   "png": "episodes/261214_oss-trending/images/07-summary.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 1082
+  },
+  {
+   "file": "08-cta.html",
+   "png": "episodes/261214_oss-trending/images/08-cta.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 705
+  }
+ ]
+}

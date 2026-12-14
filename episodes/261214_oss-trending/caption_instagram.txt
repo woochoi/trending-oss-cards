@@ -1,0 +1,13 @@
+주간·월간 GitHub 트렌딩에서 Claude Code로 일하는 사람과 겹치는 오픈소스 4개를 골랐습니다.
+
+1. erkamyaman/sleepytoken — 남는 AI 토큰으로 노트 속 아이디어를 프로젝트로 (주간 2위 · +7일 +1,261) · 관찰
+2. hejingzhouai/geminidock — Gemini.app을 MCP·CLI 서브에이전트로 (주간 7위 · +7일 +720) · 관찰
+3. O2eg/prompt-and-agent-engineering — 프롬프트·코딩 에이전트 실무 가이드 (주간 8위 · +7일 +541) · 관찰
+4. EL4CTEO/fast-anything — 느린 명령을 프로파일링하고 개선을 검증 (월간 3위) · 편입 후보
+
+관찰 3개는 아직 에이전트 검토 전입니다. 설치 전에 코드와 권한을 먼저 살펴보세요.
+fast-anything은 사칭 도메인이 악성코드를 배포한다는 경고 이슈가 있으니, 공식 GitHub·공식 npm 출처로만 설치하세요.
+
+저장해 두고, 다음 트렌딩도 같이 봐요.
+
+#오픈소스 #GitHub트렌딩 #ClaudeCode #MCP #AI에이전트 #개발생산성 #개발자 #코딩

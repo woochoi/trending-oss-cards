@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>04 REPO 02 · hejingzhouai/geminidock</title>
+<link rel="stylesheet" href="../../inputs/design/styles/card.css">
+<style>
+  /* 한국어 단어 중간 줄바꿈 방지 (레포 이름은 아래 break-all 유지) */
+  body { word-break: keep-all; overflow-wrap: break-word; }
+  .eyebrow { margin-bottom: 18px; }
+  .repo-name {
+    font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+    word-break: break-all;
+    margin-bottom: 16px;
+  }
+  .repo-what {
+    font-size: 28px;
+    font-weight: 600;
+    color: #D4D4D4;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+  }
+  .token-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .token-row {
+    padding: 24px 30px;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-elevated);
+    position: relative;
+  }
+  .token-row.good { background: var(--good-bg); border-color: var(--good-border); }
+  .token-row.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+  .token-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .token-label {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #E5E5E5;
+  }
+  .token-multi {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-feature-settings: "tnum";
+  }
+  .token-row.good .token-multi { color: var(--good-text); }
+  .token-row.bad .token-multi { color: #FF8A5C; }
+  .token-note {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .ctrl {
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    text-align: center;
+  }
+  .ctrl .num {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+  }
+  .ctrl .name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .ctrl .sub {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header class="card-header">
+    <div class="card-header-left">
+      <img src="../../inputs/design/logo.svg" class="logo" alt="GitHub">
+      <span class="label">오픈소스 트렌딩 데일리</span>
+    </div>
+    <div class="card-header-right">#2026.12.14 GitHub Trending</div>
+  </header>
+
+  <div class="page-number">04</div>
+
+  <section class="card-body">
+    <div class="eyebrow">REPO 02 · 관찰</div>
+    <h2 class="repo-name">hejingzhouai/geminidock</h2>
+    <p class="repo-what">macOS의 Gemini.app을 MCP·CLI 서브에이전트로 바꿔 <span style="white-space:nowrap">Claude Code</span> 등에서 부르게 해 주는 도구입니다.</p>
+
+    <div class="token-compare">
+      <div class="token-row good">
+        <div class="token-row-head">
+          <div class="token-label">왜 지금 뜨나 · 주간 7위</div>
+          <div class="token-multi">+1일 기록 쌓는 중 · +7일 +720</div>
+        </div>
+        <div class="token-note">일주일 동안 별이 720개 늘어 주간 증가량 7위에 올랐습니다.</div>
+      </div>
+      <div class="token-row bad">
+        <div class="token-row-head">
+          <div class="token-label">써도 되나 · 주의점</div>
+          <div class="token-multi">관찰</div>
+        </div>
+        <div class="token-note">스캔은 SAFE지만 에이전트 검토 전이라, 지금은 관찰로만 소개합니다.</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <div class="num">겹치는 내 작업</div>
+        <div class="name"><span style="white-space:nowrap">Claude Code 확장</span>, <span style="white-space:nowrap">MCP 서버</span>, <span style="white-space:nowrap">타 에이전트 CLI</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="num">관련도</div>
+        <div class="name">100</div>
+        <div class="sub">내 작업과 겹치는 정도</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">적합도</div>
+        <div class="name">미검토</div>
+        <div class="sub">에이전트 검토 전</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">SkillSpector</div>
+        <div class="name">SAFE</div>
+        <div class="sub">스캔 통과</div>
+      </div>
+    </div>
+
+    <div class="bottom-banner">
+      써도 되나? 스캔은 통과, 도입은 에이전트 검토 뒤에
+    </div>
+  </section>
+</div>
+</body>
+</html>

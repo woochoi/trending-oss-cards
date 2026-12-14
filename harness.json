@@ -1,0 +1,61 @@
+{
+  "name": "oss-trending-cardnews",
+  "title": "오픈소스 트렌딩 데일리 카드뉴스",
+  "domain": "document",
+  "runtimes": [
+    "claude-code"
+  ],
+  "orchestrator": "oss-trending-cardnews-orchestrator",
+  "readonly_roles": [
+    "reviewer"
+  ],
+  "work_file": "work_items.json",
+  "progress_file": "PROGRESS.md",
+  "outputs_dirs": [
+    "runs",
+    "episodes"
+  ],
+  "watch_dirs": [],
+  "protected_paths": [
+    "inputs/",
+    "rubric.md",
+    "work_items.json",
+    "harness.json",
+    "rules/",
+    "docs/PRD.md",
+    "tools/oss_radar.py",
+    "scripts/hooks/",
+    "scripts/work_gate.py",
+    "scripts/check_deliverable.py",
+    "scripts/harnesslib.py",
+    ".claude/settings.json",
+    "tools/check_stage.py",
+    "tools/_common.py",
+    "tools/radar_step.py"
+  ],
+  "placeholder_markers": [
+    "TODO",
+    "TBD",
+    "FIXME",
+    "{{",
+    "[작성 필요]",
+    "[TBD]"
+  ],
+  "debug_markers": [
+    "breakpoint()",
+    "pdb.set_trace",
+    "print(\"DEBUG"
+  ],
+  "review": {
+    "dir": "artifacts/reviews",
+    "approve_token": "판정: APPROVE"
+  },
+  "checks_dir": "artifacts/checks",
+  "approval_gates": [
+    "W02 드릴다운 판정(agent_review.json) 후 finalize 전",
+    "W05 PNG 렌더 후 인스타그램 게시 전"
+  ],
+  "current_cycle": "261214",
+  "factory_version": "1.0.0",
+  "created_at": "2026-12-14"
+}

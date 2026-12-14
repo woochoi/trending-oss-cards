@@ -1,0 +1,10 @@
+[
+ {"repo": "erkamyaman/rust-anything", "fit": "부분", "issue_risk": "중간", "note": "에이전트가 Rust로 포팅하고 기록·재생으로 동작 동일성을 검증하는 Skill+MCP로, 검증 루프 설계는 참고할 만하지만 내 Java·Spring 백엔드 작업에 바로 쓰기는 어렵고 오늘 열린 이슈가 몰려 있음"},
+ {"repo": "EL4CTEO/fast-anything", "fit": "부분", "issue_risk": "낮음", "note": "느린 함수만 Rust로 옮기고 실제 호출 기록으로 검증하는 Skill+MCP로 아이디어는 쓸 만하나 JVM 백엔드 주력과는 일부만 겹치며, 이슈는 대부분 며칠 안에 닫힘"},
+ {"repo": "nexu-io/opengame", "fit": "부적합", "issue_risk": "중간", "note": "게임·영상 제작 에이전트 스튜디오이고 설명(게임)과 README(OpenMotion 영상)가 서로 달라 정체가 불분명하며 내 작업과 겹치지 않음"},
+ {"repo": "morluto/rea", "fit": "부분", "issue_risk": "중간", "note": "앱·바이너리 리버스 엔지니어링용 Skill+MCP라 내 작업과 직접 겹치지 않고, MCP 서버·증거 기반 응답 구조만 참고할 만함 (열린 bug 46개)"},
+ {"repo": "affaan-m/ECC", "fit": "적합", "issue_risk": "중간", "note": "Claude Code용 스킬·메모리·보안 하네스 모음으로 내 Skill·에이전트 작업과 바로 겹치지만, 파일 약 5천 개짜리 대형 묶음이라 install.sh 전체 설치 대신 필요한 스킬만 골라 프로젝트 스코프로 시험해야 함 (열린 bug 18개)"},
+ {"repo": "stablyai/orca", "fit": "적합", "issue_risk": "높음", "note": "Claude Code·Codex 봇 여러 개를 돌리는 오케스트레이션 도구로 내 작업과 직접 겹치지만, 열린 bug 1,113개에 오케스트레이션 worker 종료·세션 유실 버그가 오늘도 올라와 안정화 전까지 관찰"},
+ {"repo": "sybil-solutions/inference-optimisation-skill", "fit": "부적합", "issue_risk": "낮음", "note": "로컬 LLM 서빙 속도 튜닝 Skill로 내 Claude Code·MCP·백엔드 작업과 겹치지 않음"},
+ {"repo": "yetone/magpie", "fit": "부분", "issue_risk": "높음", "note": "여러 구독·API 키를 한 게이트웨이로 묶어 에이전트에 나눠 주는 도구로 Claude Code와 겹치지만, 구독을 다른 에이전트에 우회 연결하는 방식은 각 서비스 약관·자격증명 노출 확인이 필요하고 게이트웨이 멈춤 등 열린 bug 273개"}
+]

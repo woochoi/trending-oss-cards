@@ -1,0 +1,82 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/work_gate.py:*)",
+      "Bash(python3 scripts/check_deliverable.py:*)",
+      "Bash(python3 scripts/clean_state.py:*)",
+      "Bash(python3 scripts/harness_doctor.py:*)",
+      "Bash(./init.sh)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(python3 tools/*:*)",
+      "Bash(.venv/bin/python tools/*:*)",
+      "Bash(./tools/run_daily.sh:*)",
+      "Bash(skillspector:*)",
+      "Bash(gh api:*)",
+      "Bash(git clone --depth 1:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(python3 scripts/work_gate.py approve:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(rm -rf:*)",
+      "Bash(npm install:*)",
+      "Bash(pip install:*)",
+      "Bash(sh install.sh:*)",
+      "Bash(bash install.sh:*)",
+      "Bash(python3 tools/radar_step.py collect --force:*)",
+      "Bash(python3 scripts/work_gate.py cycle:*)",
+      "Bash(HARNESS_ALLOW_PROTECTED_EDIT=1:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/session_start.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/protect_paths.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/post_edit_check.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/stop_gate.py",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

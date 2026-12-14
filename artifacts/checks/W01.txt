@@ -1,0 +1,4 @@
+[W01] 수집·스캔 (collect) — 산출물: runs/261214/radar/review_queue.json
+  PASS  json_valid: OK
+  PASS  command `python3 tools/check_stage.py collect` → exit 0 PASS status.json: collect 정상 종료(exit 0) | PASS status.json 에 이력 상태 기록 (이력 끊김) | == collect (261214): PASS
+  PASS  review: 리뷰 불필요
