@@ -49,19 +49,48 @@ flowchart LR
 https://woochoi.github.io/trending-oss-cards/ 를 엽니다. 첫 화면에 현재 주기 W01~W05 상태와 승인 대기 항목이 나오고, **실행 리포트**에서 도구 호출 기록(trace)·단계별 시간·토큰·비용·리뷰 판정·승인 칸을, **카드뉴스 보기**에서 카드 8장과 캡션을 볼 수 있습니다.
 
 ### B. 내 계정에서 워크플로 실행 (GitHub Actions)
-1. 이 레포를 **Fork** 합니다.
-2. Fork 한 레포 **Settings → Secrets and variables → Actions** 에 시크릿을 넣습니다.
-   | 이름 | 필수 | 설명 |
+
+레포 주인은 이 레포에서 바로 0~3단계를 하면 되고, 다른 사람은 먼저 이 레포를 **Fork** 한 뒤 자기 Fork 에서 같은 순서로 합니다 (Fork 에서는 **Actions** 탭의 "I understand my workflows, go ahead and enable them" 을 눌러 워크플로를 켭니다).
+
+**0단계 — Anthropic API 키 만들기**
+1. https://console.anthropic.com 에 로그인합니다.
+2. 왼쪽 메뉴 **API Keys → Create Key**, 이름은 `trending-oss-cards` 처럼 적습니다.
+3. 만들어진 `sk-ant-…` 값을 복사합니다. 창을 닫으면 다시 볼 수 없습니다.
+4. **Billing** 에 결제 수단·잔액이 있는지 확인하고, 지출 한도(**Limits**)를 걸어 두기를 권합니다.
+
+**1단계 — 시크릿 넣기**
+1. 레포 **Settings → Secrets and variables → Actions** 를 엽니다.
+2. **Repository secrets** 의 **New repository secret** 을 누릅니다.
+3. Name 에 `ANTHROPIC_API_KEY` 를 정확히 적고, Secret 에 키를 붙여 넣은 뒤 **Add secret**.
+
+   | 이름 | 필수 | 하는 일 |
    | --- | --- | --- |
-   | `ANTHROPIC_API_KEY` | 필수 | W02~W05 에이전트 루프(Claude Code `claude -p`) |
-   | `RADAR_GITHUB_TOKEN` | 선택 | GitHub 검색 API 토큰. 없으면 Actions 기본 토큰(`GITHUB_TOKEN`)을 씀 |
-3. **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 바꿉니다.
-4. **Actions** 탭에서 워크플로를 켜고 **daily → Run workflow** 를 누릅니다.
+   | `ANTHROPIC_API_KEY` | 필수 | W02~W05 에이전트 루프(Claude Code `claude -p`)가 Claude 를 호출할 때 씀 |
+   | `RADAR_GITHUB_TOKEN` | 선택 | W01 GitHub 검색 API 토큰. 없으면 Actions 기본 토큰(`GITHUB_TOKEN`)을 씀 |
+
+   시크릿 값은 암호화되어 보관되고, 실행 로그에는 `***` 로 가려지며, 레포 파일이나 다른 사람의 Fork 로 넘어가지 않습니다. 키를 코드·이슈·채팅에 붙여 넣지 마세요.
+
+**2단계 — Pages 켜기 (결과 화면)**
+1. 레포 **Settings → Pages** 를 엽니다.
+2. **Build and deployment → Source** 를 "Deploy from a branch" 에서 **GitHub Actions** 로 바꿉니다 (저장 버튼 없음).
+3. **Actions → pages → Run workflow** 로 한 번 배포합니다. (Pages 를 켜기 전에 돈 pages 실행은 "Get Pages site failed … Not Found" 로 실패하는 것이 정상입니다.)
+4. 몇 분 뒤 **Settings → Pages** 위쪽에 나오는 주소(`https://<계정>.github.io/trending-oss-cards/`)를 열어 첫 화면을 확인합니다.
+
+이후 `daily`·`approve` 가 끝날 때마다 Pages 가 자동으로 갱신됩니다.
+
+**3단계 — 자동 실행 여부 정하기**
+- `daily` 는 레포가 생긴 순간부터 **매일 07:00(한국 시간)에 자동 실행**됩니다 (승인①에서 멈추므로 하루 몇 달러 정도의 API 비용).
+- 처음에는 수동으로만 돌리려면 **Actions → daily → 오른쪽 위 ⋯ → Disable workflow** 로 꺼 둡니다. 꺼 둔 동안에는 수동 실행(Run workflow)도 막히므로, 돌릴 때만 **Enable workflow** 로 켜고 실행한 뒤 다시 끕니다.
+
+**4단계 — 실행과 승인**
+1. **Actions → daily → Run workflow** 를 누릅니다.
+   - 처음 실행할 때는 로그의 **SkillSpector** 설치 단계(`brew install skillspector`)가 통과하는지 먼저 확인하세요.
    - 수집(약 20~30분) → 드릴다운 → **승인①(W02)에서 멈춤**. 결과는 레포에 커밋되고 Pages 가 갱신됩니다.
-5. Pages 에서 판정을 확인한 뒤 **approve → Run workflow** (`item=W02`, `decision=approve`, `by=이름`).
+2. Pages 에서 판정을 확인한 뒤 **approve → Run workflow** (`item=W02`, `decision=approve`, `by=이름`).
    - W03 선정 → W04 카드 → W05 PNG 까지 이어서 돌고 **승인②(W05)에서 멈춤**.
-6. 카드·캡션을 확인하고 **approve** (`item=W05`) → 주기 완료. 인스타그램 게시는 사람이 직접 합니다.
+3. 카드·캡션을 확인하고 **approve** (`item=W05`) → 주기 완료. 인스타그램 게시는 사람이 직접 합니다.
    - 고칠 점이 있으면 `decision=block`, `reason=고칠 점` 으로 반려 → 에이전트가 반려 사유부터 반영해 다시 만들고 다시 승인 대기에서 멈춥니다.
+4. `approve` 는 레포에 **쓰기 권한이 있는 사람만** 실행할 수 있습니다. 다른 사람은 Pages 로 결과만 보고, 직접 돌려 보려면 Fork 해서 자기 키로 실행합니다.
 
 > 실행 러너는 `macos-latest` 입니다 (보안 스캐너 SkillSpector 의 Homebrew 설치본이 Apple Silicon macOS 용). 공개 레포는 Actions 분 사용료가 없습니다. 1주기 API 비용은 첫 실행 기준 약 $12 입니다.
 
