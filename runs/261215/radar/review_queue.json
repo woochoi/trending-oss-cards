@@ -1,0 +1,34 @@
+[
+ {
+  "repo": "stablyai/orca",
+  "packet": "packets/stablyai__orca.md"
+ },
+ {
+  "repo": "heygen-com/hyperframes",
+  "packet": "packets/heygen-com__hyperframes.md"
+ },
+ {
+  "repo": "mksglu/context-mode",
+  "packet": "packets/mksglu__context-mode.md"
+ },
+ {
+  "repo": "erkamyaman/sleepytoken",
+  "packet": "packets/erkamyaman__sleepytoken.md"
+ },
+ {
+  "repo": "hejingzhouai/geminidock",
+  "packet": "packets/hejingzhouai__geminidock.md"
+ },
+ {
+  "repo": "danielwh2/sprite-stacking",
+  "packet": "packets/danielwh2__sprite-stacking.md"
+ },
+ {
+  "repo": "tt-a1i/archify",
+  "packet": "packets/tt-a1i__archify.md"
+ },
+ {
+  "repo": "Jaksenc/icon-design",
+  "packet": "packets/Jaksenc__icon-design.md"
+ }
+]

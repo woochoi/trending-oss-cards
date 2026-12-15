@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>03 REPO 01 · stablyai/orca</title>
+<link rel="stylesheet" href="../../inputs/design/styles/card.css">
+<style>
+  /* 한국어 단어 중간 줄바꿈 방지 (레포 이름은 아래 break-all 유지) */
+  body { word-break: keep-all; overflow-wrap: break-word; }
+  .eyebrow { margin-bottom: 18px; }
+  .repo-name {
+    font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+    word-break: break-all;
+    margin-bottom: 16px;
+  }
+  .repo-what {
+    font-size: 28px;
+    font-weight: 600;
+    color: #D4D4D4;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+  }
+  .token-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .token-row {
+    padding: 24px 30px;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-elevated);
+    position: relative;
+  }
+  .token-row.good { background: var(--good-bg); border-color: var(--good-border); }
+  .token-row.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+  .token-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .token-label {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #E5E5E5;
+  }
+  .token-multi {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-feature-settings: "tnum";
+  }
+  .token-row.good .token-multi { color: var(--good-text); }
+  .token-row.bad .token-multi { color: #FF8A5C; }
+  .token-note {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .ctrl {
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    text-align: center;
+  }
+  .ctrl .num {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+  }
+  .ctrl .name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .ctrl .name.overlap { font-size: 21px; line-height: 1.35; }
+  .ctrl .sub {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+  .caution-badge {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--bad-border);
+    background: var(--bad-bg);
+    color: var(--bad-text);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header class="card-header">
+    <div class="card-header-left">
+      <img src="../../inputs/design/logo.svg" class="logo" alt="GitHub">
+      <span class="label">오픈소스 트렌딩 데일리</span>
+    </div>
+    <div class="card-header-right">#2026.12.15 GitHub Trending</div>
+  </header>
+
+  <div class="page-number">03</div>
+
+  <section class="card-body">
+    <div class="eyebrow">REPO 01 · 관찰<span class="caution-badge">주의</span></div>
+    <h2 class="repo-name">stablyai/orca</h2>
+    <p class="repo-what"><span style="white-space:nowrap">Claude Code</span>, Codex를 병렬 작업공간에서 조율하는 멀티 에이전트 IDE입니다.</p>
+
+    <div class="token-compare">
+      <div class="token-row good">
+        <div class="token-row-head">
+          <div class="token-label">왜 지금 뜨나</div>
+          <div class="token-multi">+1일 +2,281 · +7일 쌓는 중</div>
+        </div>
+        <div class="token-note">오늘 하루 별이 2,281개 늘어 오늘 고른 4개 중 증가량이 가장 큽니다.</div>
+      </div>
+      <div class="token-row bad">
+        <div class="token-row-head">
+          <div class="token-label">써도 되나 · 주의점</div>
+          <div class="token-multi">관찰 · 주의</div>
+        </div>
+        <div class="token-note">주의 · 이슈 위험 높음 — 열린 bug 라벨 1078개, 워크트리 삭제 시 git status 기록이 깨진다는 이슈(데이터 손실 가능)가 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <div class="num">겹치는 내 작업</div>
+        <div class="name overlap"><span style="white-space:nowrap">Claude Code 확장</span>, <span style="white-space:nowrap">멀티 에이전트</span>, <span style="white-space:nowrap">타 에이전트 CLI</span>, <span style="white-space:nowrap">개발 생산성</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="num">적합도</div>
+        <div class="name">적합</div>
+        <div class="sub">에이전트 검토 결과</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">이슈 위험</div>
+        <div class="name">높음</div>
+        <div class="sub">열린 bug 라벨 1078개</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">SkillSpector</div>
+        <div class="name">SAFE 0</div>
+        <div class="sub">탐지 범주 없음</div>
+      </div>
+    </div>
+
+    <div class="bottom-banner">
+      써도 되나? 바로 도입은 이르다 — 작은 작업에서 먼저 써 보기
+    </div>
+  </section>
+</div>
+</body>
+</html>

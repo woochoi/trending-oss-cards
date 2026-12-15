@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>07 한눈에 비교</title>
+<link rel="stylesheet" href="../../inputs/design/styles/card.css">
+<style>
+  /* 한국어 단어 중간 줄바꿈 방지 (레포 이름은 아래 break-all 유지) */
+  body { word-break: keep-all; overflow-wrap: break-word; }
+  .bench-title { margin-bottom: 44px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .cell {
+    padding: 28px 26px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-elevated);
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cell .sit {
+    font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    word-break: break-all;
+  }
+  .cell .pick {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--accent);
+    font-feature-settings: "tnum";
+    margin: 14px 0 8px;
+  }
+  .cell .why {
+    font-size: 20px;
+    font-weight: 600;
+    color: #D4D4D4;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .cell.accent-cell {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+  }
+  .cell.bad-cell {
+    background: var(--bad-bg);
+    border-color: var(--bad-border);
+  }
+  .cell.bad-cell .pick { color: var(--bad-text); }
+</style>
+</head>
+<body>
+<div class="card">
+  <header class="card-header">
+    <div class="card-header-left">
+      <img src="../../inputs/design/logo.svg" class="logo" alt="GitHub">
+      <span class="label">오픈소스 트렌딩 데일리</span>
+    </div>
+    <div class="card-header-right">#2026.12.15 GitHub Trending</div>
+  </header>
+
+  <div class="page-number">07</div>
+
+  <section class="card-body">
+    <div class="eyebrow">SUMMARY · +7일 기록 쌓는 중</div>
+    <h2 class="title-xl bench-title">
+      오늘의 4개<br>
+      <span class="accent">한눈에</span> 비교
+    </h2>
+
+    <div class="grid">
+      <div class="cell bad-cell">
+        <div class="sit">stablyai/orca</div>
+        <div class="pick">관찰 · 주의</div>
+        <div class="why">+1일 +2,281 · 이슈 위험 높음, 열린 bug 라벨 1078개</div>
+      </div>
+      <div class="cell accent-cell">
+        <div class="sit">morluto/rea</div>
+        <div class="pick">편입 후보</div>
+        <div class="why">+1일 +888 · 적합도 부분, 일부만 겹침</div>
+      </div>
+      <div class="cell accent-cell">
+        <div class="sit">mksglu/context-mode</div>
+        <div class="pick">편입 후보</div>
+        <div class="why">+1일 +884 · 라이선스와 보안 문구 이슈 확인</div>
+      </div>
+      <div class="cell accent-cell">
+        <div class="sit">affaan-m/ECC</div>
+        <div class="pick">편입 후보</div>
+        <div class="why">+1일 +409 · 훅, 워크플로 관련 열린 버그 확인</div>
+      </div>
+    </div>
+
+    <div class="bottom-banner">
+      이슈 위험이 높은 orca는 작은 작업에서 먼저 써 보세요
+    </div>
+  </section>
+</div>
+</body>
+</html>

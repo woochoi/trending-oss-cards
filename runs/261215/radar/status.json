@@ -1,0 +1,21 @@
+{
+ "history_from": "261214",
+ "history_kind": "final",
+ "history_gap_days": 1,
+ "history_broken": false,
+ "collect_running": null,
+ "collect_exit": 0,
+ "collect_seconds": 1263,
+ "collected_at": "2026-12-15T11:01:38+09:00",
+ "pool": 1342,
+ "evaluated": 25,
+ "review_queue": 8,
+ "finalized_at": "2026-12-15T11:12:08+09:00",
+ "decisions": {
+  "편입 후보": 8,
+  "보류": 8,
+  "관찰": 4,
+  "차단": 3,
+  "제외": 2
+ }
+}
