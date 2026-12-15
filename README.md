@@ -181,6 +181,44 @@ python3 scripts/work_gate.py start W05                                          
 - `start` 를 빼먹으면 항목이 막힘(blocked) 상태로 남아 `run_daily` 가 "[막힘]" 을 출력하고 멈춥니다.
 - 반려해도 상태가 바뀌기만 하고 이미 만든 파일은 지워지지 않습니다. 에이전트가 그 파일을 고쳐 다시 만들고, 독립 리뷰·검사를 다시 통과해야 승인 대기로 돌아옵니다.
 
+### E. 상태 확인 명령
+
+모두 프로젝트 폴더에서 실행합니다. **읽기만 하는 명령**이라 상태를 바꾸지 않으므로, 실행 중에도 언제든 돌려도 됩니다.
+
+**자주 쓰는 것**
+
+| 명령 | 보여 주는 것 |
+| --- | --- |
+| `./init.sh` | 한 번에 보는 브리핑: 환경 점검 → 현재 주기·W01~W05 상태 → 다음 할 일 → PROGRESS.md '다음 단계'. 환경에 문제가 있으면 먼저 그것을 알려 주고 멈춤 |
+| `python3 scripts/work_gate.py status` | 현재 주기, W01~W05 상태(`not_started`·`active`·`awaiting_approval`·`blocked`·`done`), 승인 대기 항목 |
+| `python3 scripts/work_gate.py next` | 다음에 진행할 항목 하나 |
+
+**실행 중이거나 끝난 뒤 자세히**
+
+| 명령 | 보여 주는 것 |
+| --- | --- |
+| `python3 tools/ci_summary.py` | 항목 상태 표, 수집 정보(이력 이어받기), 에이전트 호출별 시간·턴·비용, 누적 비용, 승인 대기 안내 (끝의 안내 문구는 Actions 기준 — 로컬에서는 D절의 터미널 명령으로 승인) |
+| `tail -5 runs/$(TZ=Asia/Seoul date +%y%m%d)/trace.jsonl` | 가장 최근 도구 호출 5개 — 지금 무엇을 하는 중인지 |
+| `open runs/$(TZ=Asia/Seoul date +%y%m%d)/report.html` | 실행 화면(브라우저): 상태·trace·시간·비용·리뷰·카드·승인 칸 |
+| `open episodes/$(TZ=Asia/Seoul date +%y%m%d)_oss-trending/index.html` | 오늘 카드 8장과 게시용 캡션 한 페이지 보기 (W04 이후) |
+
+날짜를 넘겨 지난 주기를 볼 때는 `$(TZ=Asia/Seoul date +%y%m%d)` 자리에 `261215` 처럼 주기를 직접 적습니다.
+
+**환경·정리 상태**
+
+| 명령 | 보여 주는 것 |
+| --- | --- |
+| `python3 tools/check_env.py` | 실행 환경 점검 (SkillSpector·gh 로그인·Playwright·claude CLI 등 OK / WARN + FIX 안내) |
+| `python3 scripts/clean_state.py` | 작업 폴더 정리 여부 (CLEAN / NOT CLEAN + 이유) |
+| `python3 scripts/harness_doctor.py` | 하네스 구성 점검 (PASS / WARN / FAIL 요약) |
+
+**GitHub Actions 실행 기록** (GitHub CLI 로그인 필요)
+
+```bash
+gh run list -R <계정>/trending-oss-cards --limit 5    # 최근 ci·pages·daily·approve 실행의 성공·실패
+gh run view <실행 ID> -R <계정>/trending-oss-cards --log-failed   # 실패한 단계의 로그
+```
+
 ## 4. 환경변수
 
 | 이름 | 어디서 | 설명 |
