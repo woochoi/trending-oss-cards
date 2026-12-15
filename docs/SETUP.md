@@ -60,6 +60,18 @@ python3 scripts/work_gate.py approve W02 --by your-name
 
 - 승인② (PNG·캡션 확인 후, 게시는 직접): `python3 scripts/work_gate.py approve W05 --by your-name`
 
+- 반려 (고칠 점이 있을 때, 승인 대신): 사유를 기록하고 그 항목을 다시 연 뒤 다시 실행하면, 에이전트가 반려 사유부터 반영해 다시 만들고 다시 승인 대기에서 멈춥니다.
+
+```bash
+python3 scripts/work_gate.py block W02 --reason "고칠 점 — 어느 레포·어느 판정을 어떻게"
+python3 scripts/work_gate.py start W02
+./tools/run_daily.sh
+```
+
+  - W05 를 반려할 때는 `W02` 자리에 `W05` 를 씁니다. `reason` 은 에이전트가 그대로 읽는 수정 지시라 구체적으로 적습니다.
+  - `start` 를 빼먹으면 항목이 막힘(blocked)으로 남아 `run_daily` 가 "[막힘]" 을 출력하고 멈춥니다.
+  - GitHub Actions 에서는 **Actions → approve** 에서 `decision=block`, `reason=고칠 점` 으로 같은 일을 합니다 (README 3-D).
+
 종료 조건(기본값): 에이전트 호출 12회, 항목당 진전 없는 호출 3회, 호출당 20분·3 USD, 수집 제외 전체 90분.
 바꾸려면 `python3 tools/run_daily.py --help`.
 

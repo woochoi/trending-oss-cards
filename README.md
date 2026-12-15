@@ -121,6 +121,66 @@ python3 scripts/work_gate.py approve W05 --by your-name
 
 대화형으로는 이 폴더에서 `claude` 를 실행하고 "다음 작업 해줘" 라고 하면 오케스트레이터 스킬로 한 항목씩 진행합니다. 자세한 설명: [`docs/SETUP.md`](docs/SETUP.md).
 
+### D. 승인·반려 방법
+
+워크플로는 두 곳에서 사람을 기다립니다. 결과를 확인한 뒤 승인하거나, 고칠 점을 적어 반려합니다. 승인·반려는 **사람만** 합니다 (에이전트는 훅·settings 설정으로 막혀 있음).
+
+| 승인 지점 | 무엇을 확인하나 | 확인 화면 |
+| --- | --- | --- |
+| 승인① `W02` | 드릴다운 판정(적합·부분·부적합, 위험)이 맞는지 | `runs/<YYMMDD>/report.html`, `runs/<YYMMDD>/radar/dashboard.html` |
+| 승인② `W05` | 카드 PNG·캡션이 맞는지 (게시 직전) | `episodes/<YYMMDD>_oss-trending/index.html`, `report.html` |
+
+#### 승인 방법
+
+실행 방식에 따라 두 가지입니다.
+
+**① GitHub Actions (터미널 입력 없음)** — 레포 쓰기 권한이 있는 사람만
+1. **Actions → approve → Run workflow** 를 누릅니다.
+2. 입력 칸을 채우고 **Run workflow**:
+
+   | 칸 | 승인① | 승인② |
+   | --- | --- | --- |
+   | `item` | `W02` | `W05` |
+   | `decision` | `approve` | `approve` |
+   | `by` | 승인자 이름 | 승인자 이름 |
+   | `reason` | 비움 | 비움 |
+   | `continue` | 체크 (W03~W05 이어서 실행) | 의미 없음 |
+
+3. 승인①이면 선정 → 카드 → PNG 까지 이어서 돌고 승인②에서 다시 멈춥니다. 승인②면 주기 완료입니다. 결과는 레포에 커밋되고 Pages 가 갱신됩니다.
+
+**② 로컬 터미널** — 프로젝트 폴더에서
+
+```bash
+python3 scripts/work_gate.py approve W02 --by your-name   # 승인①
+./tools/run_daily.sh                                       # 이어서 W03~W05, 승인②에서 멈춤
+python3 scripts/work_gate.py approve W05 --by your-name   # 승인② → 주기 완료
+```
+
+- `--by` 에는 기록에 남길 승인자 이름을 적습니다.
+- 날짜를 넘겨 이어 갈 때는 주기를 붙입니다: `./tools/run_daily.sh 261215`
+- `run_daily` 가 승인 대기에서 멈출 때 이 명령을 화면에 출력하고, `report.html` 의 **승인 칸**에 이름을 넣으면 명령이 완성되어 **복사** 버튼으로 붙여 넣을 수 있습니다.
+
+#### 반려 방법
+
+고칠 점이 있으면 승인 대신 반려합니다. 반려 사유가 기록되고 그 항목이 다시 열리며, 다음 실행에서 에이전트가 **반려 사유부터 반영해 다시 만든 뒤** 다시 승인 대기에서 멈춥니다.
+
+**① GitHub Actions**
+1. **Actions → approve → Run workflow**
+2. `item` = 반려할 항목(`W02` 또는 `W05`), `decision` = `block`, `by` = 이름, `reason` = **고칠 점(필수)**, `continue` = 체크(바로 다시 만들기)
+3. 다시 만든 결과를 Pages 에서 확인하고, 위의 승인 방법으로 승인합니다.
+
+**② 로컬 터미널**
+
+```bash
+python3 scripts/work_gate.py block W05 --reason "06 카드 설명 줄이 두 줄을 넘음 — 한 줄로 줄일 것"   # 반려 사유 기록
+python3 scripts/work_gate.py start W05                                                          # 그 항목을 다시 열기
+./tools/run_daily.sh                                                                             # 사유를 반영해 다시 만들고 승인 대기에서 멈춤
+```
+
+- `reason` 은 에이전트가 그대로 읽는 수정 지시입니다. "어느 카드·어느 줄을 어떻게" 처럼 구체적으로 적습니다.
+- `start` 를 빼먹으면 항목이 막힘(blocked) 상태로 남아 `run_daily` 가 "[막힘]" 을 출력하고 멈춥니다.
+- 반려해도 상태가 바뀌기만 하고 이미 만든 파일은 지워지지 않습니다. 에이전트가 그 파일을 고쳐 다시 만들고, 독립 리뷰·검사를 다시 통과해야 승인 대기로 돌아옵니다.
+
 ## 4. 환경변수
 
 | 이름 | 어디서 | 설명 |
