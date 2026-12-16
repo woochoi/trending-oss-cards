@@ -37,11 +37,16 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | W01 수집 | (결정적, 에이전트 없음) | — | 검색·별 증가량 계산·클론 스캔·패킷 생성 | `check_stage collect` |
 | W02 드릴다운 | radar-analyst ×최대 4 (병렬) | 패킷을 읽고 적합/부분/부적합·위험 판정 | `radar_step reset-parts·merge-review` | 검사 + 독립 리뷰 APPROVE → **승인①** |
-| W03 선정 | planner | Top 3~5 선정·카드 구성 | `radar_step finalize` (차단·제외 자동 배제) | `check_stage plan` + 리뷰 |
+| W03 선정 | planner | Top 3~5 선정·카드 구성 (최근 7일 소개 레포 제외) | `radar_step finalize` (차단·제외 자동 배제), `recent_featured` (최근 소개 목록) | `check_stage plan` + 리뷰 |
 | W04 카드 | card-writer | 원고·카드 HTML·캡션 작성 | 숫자·차단 레포 검사 | `check_stage cards` + 리뷰 |
 | W05 렌더 | card-writer | — | Playwright PNG 렌더·넘침 감지·리포트 | `check_stage render` + 리뷰 → **승인②** |
 
 역할: radar-analyst(sonnet), planner(sonnet), card-writer(opus), reviewer(opus, 읽기 전용). 오케스트레이터는 `.claude/skills/oss-trending-cardnews-orchestrator`.
+
+**선정 규칙 — 같은 레포 연속 게시 방지**: 트렌딩 상위가 며칠 유지되면 같은 레포가 숫자만 바뀌어 매일 다시 뽑힙니다. 그래서 W03 은 선정 전에 `tools/recent_featured.py` 로 **최근 7일 안에 레포 카드로 소개한 레포**를 뽑아 후보에서 뺍니다.
+- 오늘도 크게 뜬 최근 소개 레포는 정리 카드(07)에 `다시 뜨는 레포: owner/repo (MM/DD 소개)` 한 줄로만 알립니다 (숫자 없이 — 카드 숫자 검사는 선정 레포 숫자만 허용, 숫자는 캡션에만)
+- 새 후보가 3개 미만이면 ① 최근 소개 레포를 '다시 소개' 표시와 함께 다시 넣고 ② 그래도 모자라면 보류(주의)로 채웁니다
+- `plan.md` 에 '## 제외한 상위 레포' 표(레포·+1일·제외 이유)를 남겨 왜 뺐는지 확인할 수 있습니다
 
 ## 3. 링크로 바로 보기 / 실행해 보기
 
@@ -256,15 +261,21 @@ gh run view <실행 ID> -R <계정>/trending-oss-cards --log-failed   # 실패�
 
 1. 상태(`work_items.json`)를 읽어 다음 항목 하나를 고름 (WIP=1)
 2. `claude -p` 로 오케스트레이터에 그 항목만 맡김 → 서브에이전트·도구 호출 → 결정적 검사 → 독립 리뷰 → `verify`
-3. 결과 JSON 의 시간·토큰·비용을 `cost.jsonl` 에 기록하고 상태를 다시 읽음
+3. 결과 JSON 의 시간·토큰·비용을 `cost.jsonl` 에 기록하고, `report.html` 을 다시 만든 뒤(W05 시작 전까지) 상태를 다시 읽음
 4. 승인 대기면 멈추고(종료 0), 막힘이면 종료 1, 모두 done 이면 리포트 후 종료
+
+단계를 시작·끝낼 때와 수집 중 15초마다 '지금 하는 일'을 `runs/<YYMMDD>/live_run.json` 에 적고 `live.html` 을 갱신합니다.
 
 종료 조건(기본값): 에이전트 호출 12회, 항목당 진전 없는 호출 3회, 호출당 20분·$3, 수집 제외 전체 90분, 리뷰 반려 3라운드면 block. 중간에 끊겨도 상태 파일 기준으로 이어서 갑니다 (`./tools/run_daily.sh <YYMMDD>`).
 
 ## 7. 사람 개입과 관찰 가능성
 
 - **승인①(W02)**: 드릴다운 판정이 맞는지 확인한 뒤 선정 진행. **승인②(W05)**: PNG·캡션 확인 뒤 게시. 반려(`block`)하면 사유가 다음 실행 프롬프트에 들어갑니다.
-- **화면**: `report.html` — 단계별 상태·승인 명령, 도구 호출 trace(왜·무엇을), 단계별 시간·토큰·비용, 리뷰 판정 요약, 카드 썸네일·캡션·출처. Actions 실행 요약에도 같은 표가 나옵니다.
+- **화면 1 — 실행 리포트 `report.html`**: 단계별 상태·승인 명령, 도구 호출 trace(왜·무엇을), 단계별 시간·토큰·비용, 리뷰 판정 요약, 카드 썸네일·캡션·출처. Actions 실행 요약에도 같은 표가 나옵니다.
+  - ① 작업 항목 표: **승인 필요**(사람 승인 지점인지) · **검증 통과**(verify 성공 시각) · **사람 승인**(승인 시각·승인자 / 승인 대기 / 아직)
+  - 에이전트 호출이 끝날 때마다 다시 만들어지고, 진행 중에는 30초마다 스스로 새로 고칩니다 (스크롤 유지, 승인 대기·완료면 멈춤)
+  - W05 가 시작된 뒤에는 실행 중에 다시 만들지 않습니다 — `report.html` 은 W05 리뷰 대상이라 리뷰 뒤 바뀌면 verify 가 실패하기 때문
+- **화면 2 — 실시간 상태 `live.html`** (로컬 실행 전용): 지금 하는 일(수집 중 패킷 수 / 에이전트 호출 n/12)과 경과 시간, 항목 상태, 누적 비용, 최근 도구 호출 40줄. 도구 호출 한 줄마다 갱신되고 실행 중에는 10초마다 새로 고침, 20분 넘게 갱신이 없으면 경고. 검사·리뷰 대상이 아니며 레포·공개 사이트에는 올리지 않습니다.
 - **결과물 직접 확인**: 에이전트의 "끝났다"가 아니라 `work_gate.py verify` 성공 + 리뷰 APPROVE + 사람이 PNG 를 본 뒤에만 완료.
 
 ## 8. 평가
@@ -315,6 +326,7 @@ scripts/            work_gate(상태 머신)·check_deliverable·hooks — 검�
 tools/              수집·렌더·리포트·루프·사이트 도구
 artifacts/          evals(시나리오·실험·픽스처), lessons, reviews·checks·contracts(실행마다 채워짐)
 runs/<YYMMDD>/      실행 기록: radar/, plan.md, trace.jsonl, cost.jsonl, render.json, report.html
+                    (live.html·live_run.json 은 로컬 실행 중에만 생기고 git 에서 제외)
 episodes/<YYMMDD>_oss-trending/   카드 HTML·PNG·content.md·caption_instagram.txt·index.html
 work_items.json · harness.json · rubric.md · PROGRESS.md · DECISIONS.md · CLAUDE.md
 ```
