@@ -372,11 +372,7 @@ episodes/<YYMMDD>_oss-trending/   카드 HTML·PNG·content.md·caption_instagra
 work_items.json · harness.json · rubric.md · PROGRESS.md · DECISIONS.md · CLAUDE.md
 ```
 
-## 12. 디자인 출처
-
-카드 디자인(`inputs/design/`)은 교육용 강의 예제를 바탕으로 하며, 로고와 문구는 이 프로젝트에 맞게 바꿨습니다.
-
-## 13. 안전 원칙
+## 12. 안전 원칙
 
 - 수집한 레포의 코드와 설치 명령은 실행하지 않습니다 (정적 스캔·문서 읽기만).
 - 차단·제외 판정 레포는 카드에 넣지 않고, 보류 레포는 '주의' 표시와 함께만 넣습니다.
