@@ -127,6 +127,47 @@ python3 scripts/work_gate.py approve W05 --by your-name
 
 대화형으로는 이 폴더에서 `claude` 를 실행하고 "다음 작업 해줘" 라고 하면 오케스트레이터 스킬로 한 항목씩 진행합니다. 자세한 설명: [`docs/SETUP.md`](docs/SETUP.md).
 
+#### 하루 실행 순서 (설치 후 매일)
+
+모든 명령은 **프로젝트 폴더에서** 실행합니다. 새로 연 터미널은 먼저 `cd trending-oss-cards` (클론한 위치)로 들어갑니다. 아래 `$C` 는 오늘 주기(YYMMDD)입니다 — 터미널마다 한 번 정해 둡니다.
+
+```bash
+C=$(TZ=Asia/Seoul date +%y%m%d)
+```
+
+1. **실행 시작 (터미널 1)** — 수집(W01, 15~25분) → 드릴다운(W02, 몇 분) 뒤 **승인①에서 자동으로 멈춥니다.** 이 터미널은 그대로 둡니다.
+   ```bash
+   ./tools/run_daily.sh
+   ```
+2. **실시간 화면 (터미널 2, 시작 몇 초 뒤)** — 지금 하는 일·경과 시간·최근 도구 호출이 10초마다 갱신됩니다. 20분 넘게 갱신이 없다는 경고가 뜨면 터미널 1을 확인합니다.
+   ```bash
+   open runs/$C/live.html
+   ```
+3. **승인① — 드릴다운 판정 확인** (터미널 1에 `[승인 대기] W02`)
+   ```bash
+   open runs/$C/report.html
+   ```
+   - 확인: 맨 위 승인 상자의 드릴다운 판정 표·리뷰 요약, ③ 수집·판정
+   - 승인하고 이어서 실행:
+     ```bash
+     python3 scripts/work_gate.py approve W02 --by your-name && ./tools/run_daily.sh $C
+     ```
+   - 고칠 점이 있으면 아래 D절의 **반려 방법**
+4. **선정 → 카드 → PNG (자동, 15~25분)** — W03 → W04 → W05 를 거쳐 **승인②에서 멈춥니다.** 진행은 계속 `live.html` 에서 보입니다.
+5. **승인② — 카드 확인** (터미널 1에 `[승인 대기] W05`)
+   ```bash
+   open episodes/${C}_oss-trending/index.html
+   ```
+   - 확인: 카드 PNG·캡션·출처. 레포 카드에 **최근 7일 안에 소개한 레포가 빠졌는지**, 정리 카드에 `다시 뜨는 레포` 한 줄(숫자 없이)이 맞는지, `runs/$C/plan.md` 의 '제외한 상위 레포' 표
+   - 승인 (주기 완료):
+     ```bash
+     python3 scripts/work_gate.py approve W05 --by your-name
+     ```
+6. **게시 (사람)** — PNG 는 `episodes/<YYMMDD>_oss-trending/images/`, 캡션은 같은 폴더 `index.html` 맨 아래. 하네스는 게시하지 않습니다.
+
+- 중간에 끊기거나 날짜를 넘겨 이어 갈 때: `./tools/run_daily.sh <YYMMDD>` (상태 파일 기준으로 이어서 진행)
+- 지금 상태만 빨리 볼 때: `python3 scripts/work_gate.py status` (E절)
+
 ### D. 승인·반려 방법
 
 워크플로는 두 곳에서 사람을 기다립니다. 결과를 확인한 뒤 승인하거나, 고칠 점을 적어 반려합니다. 승인·반려는 **사람만** 합니다 (에이전트는 훅·settings 설정으로 막혀 있음).
