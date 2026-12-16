@@ -41,9 +41,12 @@ cp inputs/my_stack.example.json inputs/my_stack.json
 
 - W01 수집(약 30분)은 에이전트 없이 바로 돌고, W02~W05 는 `claude -p` 로 한 항목씩 오케스트레이터에 맡깁니다.
 - 승인 대기에서 멈추고 승인 명령을 알려 줍니다. 확인 화면: `runs/<YYMMDD>/report.html`
+- 실행 중 지금 무엇을 하는지는 `runs/<YYMMDD>/live.html` (도구 호출마다 갱신, 10초마다 자동 새로 고침, 멈추면 새로 고침도 멈춤)
+- report.html 은 에이전트 호출이 끝날 때마다 다시 만들어지고 진행 중에는 30초마다 새로 고침합니다. W05 가 시작된 뒤에는 리뷰 대상이라 run_daily 가 건드리지 않습니다
 
 ```bash
-open runs/$(TZ=Asia/Seoul date +%y%m%d)/report.html
+open runs/$(TZ=Asia/Seoul date +%y%m%d)/live.html     # 실행 중
+open runs/$(TZ=Asia/Seoul date +%y%m%d)/report.html   # 승인할 때
 ```
 
 - 승인① (드릴다운 판정 확인 후):
@@ -102,6 +105,7 @@ runs/<YYMMDD>/
   plan.md           오늘의 선정·카드 구성 (W03)
   trace.jsonl       도구 호출 기록   cost.jsonl  단계별 시간·토큰·비용   render.json  렌더 결과
   report.html       실행 리포트 (최종 결과물 확인 화면)
+  live.html         실시간 상태 (실행 중 관찰용, live_run.json 과 함께 git·사이트 제외)
 episodes/<YYMMDD>_oss-trending/
   NN-slug.html · images/NN-slug.png · content.md (원고·캡션·출처)
 ```

@@ -27,6 +27,7 @@ CODE_EXT = (".py", ".js", ".ts", ".go", ".rb", ".java")
 # (백그라운드 수집이 packets 를 계속 쓰거나 run_daily 가 cost.jsonl 을 쓸 때 Stop 훅이 헛되이 막는 것 방지)
 AUTO_PATTERNS = ("runs/*/trace.jsonl", "runs/*/cost.jsonl", "runs/*/agent_logs/*", "runs/*/render.json",
                  "runs/*/report.html",  # report_run 이 매번 다시 만든다 (run_daily 루프마다)
+                 "runs/*/live.html", "runs/*/live.html.tmp", "runs/*/live_run.json",  # 실시간 상태 페이지 (trace 마다)
                  "episodes/*_oss-trending/index.html",  # report_run 이 build_episode_page 로 매번 다시 만든다
                  "runs/*/radar/*.json", "runs/*/radar/packets/*")
 # 위 패턴에 걸려도 에이전트가 직접 쓰는 산출물은 계속 비교한다

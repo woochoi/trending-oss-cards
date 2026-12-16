@@ -22,8 +22,14 @@ def main():
     ap.add_argument("--ms", type=int, help="소요 시간(ms)")
     ap.add_argument("--cycle")
     a = ap.parse_args()
-    trace(current_cycle(a.cycle), a.step, a.tool, a.summary, why=a.why, status=a.status, duration_ms=a.ms)
+    cycle = current_cycle(a.cycle)
+    trace(cycle, a.step, a.tool, a.summary, why=a.why, status=a.status, duration_ms=a.ms)
     print(f"trace: {a.step} {a.tool} {a.status}")
+    try:  # 실시간 상태 페이지(runs/{cycle}/live.html)도 갱신 — 관찰용, 실패해도 기록은 이미 됐다
+        from live_status import build as build_live
+        build_live(cycle)
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN: live.html 갱신 실패: {e}", file=sys.stderr)
     return 0
 
 

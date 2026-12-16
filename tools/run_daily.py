@@ -11,6 +11,9 @@
         호출당 비용 상한(--budget-per-call 3 USD, claude --max-budget-usd), 전체 시간 상한(--limit-min 90, 수집 제외)
 출력  runs/{cycle}/cost.jsonl  {ts, item, duration_ms, total_cost_usd, usage, num_turns, is_error, result_head}
       runs/{cycle}/agent_logs/{item}-{n}.json (claude -p 원본 결과)
+      runs/{cycle}/live_run.json · live.html (지금 하는 일 — 실시간 상태 페이지, tools/live_status.py)
+      runs/{cycle}/report.html 은 에이전트 호출이 끝날 때마다 다시 만든다(W05 가 시작되기 전까지만 —
+      W05 에서는 report.html 이 리뷰 대상 산출물이라 리뷰 뒤에 바뀌면 verify 가 실패한다)
 """
 import argparse
 import datetime as dt
@@ -22,6 +25,7 @@ import sys
 import time
 
 from _common import ROOT, load_json, now_iso, p, run_dir, trace
+from live_status import set_run
 
 # 무인 실행(claude -p)에서 물어볼 사람 없이 허용할 명령 — settings.json allow 에 더해진다.
 # 복합 명령(`… 2>&1 | tail -20`, `…; echo EXIT=$?`)은 각 부분이 모두 허용돼야 하므로 읽기 전용 꼬리 명령도 넣는다.
@@ -104,6 +108,18 @@ def log_cost(cycle, item_id, n, res, wall_ms):
     return rec
 
 
+def refresh_report(cycle):
+    """단계 사이 진행 갱신. W05 가 시작된 뒤에는 건드리지 않는다 (report.html 은 W05 리뷰 대상 — 리뷰 뒤 바뀌면 verify FAIL)"""
+    if state_of("W05") != "not_started":
+        return
+    subprocess.run([sys.executable, "tools/report_run.py", "--cycle", cycle, "--progress"], cwd=ROOT,
+                   capture_output=True, text=True, timeout=120)
+
+
+def stop(cycle, note, run_t0):
+    set_run(cycle, phase="stopped", note=note, run_started_at=run_t0)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cycle", nargs="?", help="YYMMDD (기본: 오늘, 한국 시간)")
@@ -124,15 +140,31 @@ def main():
         return 1
 
     # 결정적 단계: W01 수집은 에이전트 없이 바로 (30분짜리 명령을 에이전트 턴 안에서 기다리지 않게)
+    run_t0 = now_iso()
     if state_of("W01") in ("not_started", "active"):
-        rc = sh([sys.executable, "tools/radar_step.py", "collect", "--cycle", cycle]).returncode
+        c0 = now_iso()
+        set_run(cycle, phase="collect", item="W01", title="수집·스캔", started_at=c0, run_started_at=run_t0)
+        cmd = [sys.executable, "tools/radar_step.py", "collect", "--cycle", cycle]
+        print("$ " + " ".join(cmd), flush=True)
+        proc = subprocess.Popen(cmd, cwd=ROOT)
+        while proc.poll() is None:  # 수집(15~25분) 동안 15초마다 실시간 페이지 갱신 (패킷 수·풀)
+            time.sleep(15)
+            set_run(cycle, phase="collect", item="W01", title="수집·스캔", started_at=c0, run_started_at=run_t0)
+        rc = proc.returncode
+        refresh_report(cycle)
         if rc != 0:
+            stop(cycle, "수집 실패 — 터미널·trace 확인", run_t0)
             print("수집 실패 — runs/{}/trace.jsonl 확인".format(cycle))
             return 1
 
     t0, calls, stall = time.monotonic(), 0, {}
     while True:
         action, it = pick()
+        if action in ("approve", "blocked", "done", "stuck"):
+            iid = it["id"] if it else ""
+            stop(cycle, {"approve": f"사람 승인 대기 {iid} — report.html 에서 확인한 뒤 승인",
+                         "blocked": f"막힘 {iid} — report.html 확인", "done": "모든 항목 완료",
+                         "stuck": "진행 불가 — work_gate status 확인"}[action], run_t0)
         if action == "approve":
             sh([sys.executable, "tools/report_run.py", "--cycle", cycle])
             print(f"\n[승인 대기] {it['id']} {it['title']}\n- 결과 확인: runs/{cycle}/report.html\n"
@@ -150,14 +182,17 @@ def main():
             print("[진행 불가] 의존성이 풀린 항목이 없습니다 — python3 scripts/work_gate.py status")
             return 1
         if calls >= a.max_calls:
+            stop(cycle, f"에이전트 호출 상한 {a.max_calls}회 도달로 중단", run_t0)
             print(f"[중단] 에이전트 호출 상한 {a.max_calls}회 도달")
             return 1
         if (time.monotonic() - t0) / 60 > a.limit_min:
+            stop(cycle, f"전체 시간 상한 {a.limit_min}분 초과로 중단", run_t0)
             print(f"[중단] 전체 시간 상한 {a.limit_min}분 초과")
             return 1
         key = (it["id"], it.get("state"))
         stall[key] = stall.get(key, 0) + 1
         if stall[key] > 3:
+            stop(cycle, f"{it['id']} 진전 없음(3회)으로 중단", run_t0)
             print(f"[중단] {it['id']} 가 3번 호출해도 상태가 바뀌지 않음 — artifacts/reviews/{it['id']}.md 와 trace 확인")
             return 1
 
@@ -176,6 +211,8 @@ def main():
         cmd += ["--allowedTools", *UNATTENDED_ALLOW]  # 가변 인자라 맨 끝에 둔다
         print(f"\n== [{calls}/{a.max_calls}] {it['id']} {it['title']} (상태 {it.get('state')})", flush=True)
         w0 = time.monotonic()
+        set_run(cycle, phase="agent", item=it["id"], title=it["title"], call=calls, max_calls=a.max_calls,
+                started_at=now_iso(), run_started_at=run_t0)
         try:
             proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=a.call_timeout * 60)
             try:
@@ -193,6 +230,7 @@ def main():
               cost_usd=rec["total_cost_usd"], turns=rec["num_turns"])
         print(f"   → {state_of(it['id'])} · {rec['duration_ms'] / 1000:.0f}초 · ${rec['total_cost_usd'] or 0:.3f} · {rec['num_turns']}턴"
               + (" · 오류" if rec["is_error"] else ""))
+        refresh_report(cycle)
 
 
 if __name__ == "__main__":

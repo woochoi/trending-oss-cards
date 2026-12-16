@@ -2,7 +2,9 @@
 """report_run — 하루 실행을 한 장짜리 HTML 로 모은다 (관찰 가능성 화면).
 
 언제  W05 마지막, 또는 언제든 진행 상황을 볼 때.
-입력  python3 tools/report_run.py [--cycle YYMMDD]
+입력  python3 tools/report_run.py [--cycle YYMMDD] [--progress]
+      --progress: run_daily 가 단계(에이전트 호출) 사이에 진행 상황만 갱신할 때 — trace 에 '리포트 생성' 줄을 남기지 않는다
+      주기가 진행 중이면(승인 대기·막힘·전부 완료가 아니면) 페이지가 30초마다 스스로 새로 고친다 (스크롤 위치 유지, 3시간 뒤 멈춤)
 출력  runs/{cycle}/report.html — ① 작업 항목 상태 ② 단계별 소요 시간·토큰·비용(cost.jsonl) ③ 수집·판정 요약
       ④ 선정 레포 ⑤ trace 전체(도구·이유·결과) ⑥ 카드 PNG 썸네일(없으면 HTML 링크).
       외부 자원 없는 정적 파일. 결과를 바꾸지 않고 보여 주기만 한다.
@@ -50,6 +52,7 @@ def fmt_ms(ms):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cycle")
+    ap.add_argument("--progress", action="store_true", help="진행 중 갱신 (trace 기록 안 함)")
     a = ap.parse_args()
     cycle = current_cycle(a.cycle)
     rd = run_dir(cycle)
@@ -327,9 +330,22 @@ th{{color:var(--mute);font-weight:600}} .num{{text-align:right;font-variant-nume
 .cmd input{{width:180px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:7px 8px;font-size:14px}}
 .cmd code.empty{{color:var(--mute)}}
 .cmd button{{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:6px 10px;cursor:pointer}}
+.live{{border-left:4px solid var(--acc);padding:8px 12px;background:rgba(232,89,12,.08);font-size:14px}} .live a{{color:var(--acc)}}
 </style></head><body>
 <h1>오픈소스 트렌딩 카드뉴스 — 실행 리포트 {E(cycle)}</h1>
 <p class="muted">생성 {E(now_iso())} · 이 화면은 기록을 보여 주기만 한다. 승인은 터미널에서 <code>python3 scripts/work_gate.py approve &lt;ID&gt; --by &lt;이름&gt;</code></p>""")
+    states = [it.get("state") for it in items]
+    running = bool(items) and not any(s in ("awaiting_approval", "blocked") for s in states) and not all(s == "done" for s in states)
+    if running:
+        # 진행 중: 30초마다 스스로 새로 고침 (스크롤 위치 유지). 3시간이 지나면 멈춘 실행으로 보고 멈춘다
+        gen_ms = int(datetime.datetime.now().timestamp() * 1000)
+        a_(f"""<p class='live'>⟳ 진행 중 — 이 페이지는 30초마다 스스로 새로 고칩니다. 리포트는 단계(에이전트 호출)가 끝날 때마다 다시 만들어집니다.
+도구 하나하나의 진행은 <a href='live.html'>실시간 상태 (live.html)</a>에서 봅니다. <span id='age'></span></p>
+<script>(function(){{var gen={gen_ms}, k='report-scroll-{E(cycle)}';
+try{{var y=sessionStorage.getItem(k); if(y) window.addEventListener('load',function(){{window.scrollTo(0,+y);}});}}catch(e){{}}
+var age=Math.round((Date.now()-gen)/60000); var el=document.getElementById('age'); if(el) el.textContent='(만든 지 '+age+'분)';
+if(Date.now()-gen < 3*3600*1000) setTimeout(function(){{try{{sessionStorage.setItem(k, window.scrollY);}}catch(e){{}} location.reload();}}, 30000);
+else if(el) el.textContent='(만든 지 '+age+'분 — 실행이 멈춘 것 같아 자동 새로 고침을 껐습니다)';}})();</script>""")
 
     # ⓪ 사람이 할 일: 승인 대기·막힘 항목과 그대로 복사할 명령 (승인 자체는 터미널에서 사람이 한다)
     check_files = {
@@ -383,12 +399,24 @@ th{{color:var(--mute);font-weight:600}} .num{{text-align:right;font-variant-nume
            + (f" 다음 진행: {E(nxt['id'])} {E(nxt['title'])} ({E(nxt.get('state', ''))}) — <code>./tools/run_daily.sh {E(cycle)}</code>" if nxt else " 모든 항목이 끝났습니다.")
            + "</p>")
 
-    a_("<h2>① 작업 항목</h2><table><tr><th>ID</th><th>작업</th><th>상태</th><th>사람 승인</th><th>증거</th></tr>")
+    def hm(ts):  # '2026-12-16T13:02:15' → '12-16 13:02'
+        return E(str(ts)[5:16].replace("T", " ")) if ts else ""
+
+    a_("<h2>① 작업 항목</h2><table><tr><th>ID</th><th>작업</th><th>상태</th><th>승인 필요</th><th>검증 통과</th><th>사람 승인</th></tr>")
     for it in items:
         ev = it.get("evidence") or {}
-        a_(f"<tr><td>{E(it['id'])}</td><td>{E(it['title'])}</td><td class='st-{E(it.get('state', ''))}'>{E(it.get('state', ''))}</td>"
-           f"<td>{'예' if it.get('human_approval') else '-'}</td><td class='muted'>{E(ev.get('verified_at', '') or '')} {E(str(ev.get('approved_by', '') or ''))}</td></tr>")
-    a_("</table>")
+        st = it.get("state", "")
+        if not it.get("human_approval"):
+            appr = "<span class='muted'>-</span>"
+        elif ev.get("approved_at"):
+            appr = f"<span class='st-done'>승인 {hm(ev['approved_at'])} · {E(str(ev.get('approved_by') or ''))}</span>"
+        elif st == "awaiting_approval":
+            appr = "<span class='st-awaiting_approval'>승인 대기</span>"
+        else:
+            appr = "<span class='muted'>아직</span>"
+        a_(f"<tr><td>{E(it['id'])}</td><td>{E(it['title'])}</td><td class='st-{E(st)}'>{E(st)}</td>"
+           f"<td>{'예' if it.get('human_approval') else '-'}</td><td class='muted'>{hm(ev.get('verified_at'))}</td><td>{appr}</td></tr>")
+    a_("</table><p class='muted'>승인 필요 = 사람 승인 지점인 항목 · 검증 통과 = work_gate verify 성공 시각 · 사람 승인 = approve 실행 시각과 승인자</p>")
 
     a_("<h2>② 단계별 시간·토큰·비용</h2><table><tr><th>단계</th><th class='num'>에이전트 실행</th><th class='num'>에이전트 시간</th>"
        "<th class='num'>도구 시간(trace)</th><th class='num'>턴</th><th class='num'>입력 토큰</th><th class='num'>출력 토큰</th><th class='num'>비용(USD)</th><th class='num'>오류</th></tr>")
@@ -461,7 +489,8 @@ document.querySelectorAll('.cmd input[data-key]').forEach(function(inp){
     out = os.path.join(rd, "report.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(h))
-    trace(cycle, "W05", "report_run", f"리포트 생성 (trace {len(traces)}줄, 비용 기록 {len(costs)}건, 카드 {len(cards)}장)")
+    if not a.progress:
+        trace(cycle, "W05", "report_run", f"리포트 생성 (trace {len(traces)}줄, 비용 기록 {len(costs)}건, 카드 {len(cards)}장)")
     print(f"리포트: {os.path.relpath(out, ROOT)}")
     return 0
 

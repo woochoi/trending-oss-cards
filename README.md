@@ -113,6 +113,7 @@ cd trending-oss-cards
 cp env.example .env                  # 키를 채운 뒤: set -a; source .env; set +a
 python3 tools/check_env.py         # 환경 점검 (OK / WARN + FIX 안내)
 ./tools/run_daily.sh               # 오늘 주기: 수집 → 드릴다운 → 승인①에서 멈춤
+open runs/$(TZ=Asia/Seoul date +%y%m%d)/live.html    # (다른 터미널에서) 실행 중 실시간 상태
 open runs/$(TZ=Asia/Seoul date +%y%m%d)/report.html
 python3 scripts/work_gate.py approve W02 --by your-name
 ./tools/run_daily.sh               # 이어서: 선정 → 카드 → PNG → 승인②에서 멈춤
@@ -199,7 +200,8 @@ python3 scripts/work_gate.py start W05                                          
 | --- | --- |
 | `python3 tools/ci_summary.py` | 항목 상태 표, 수집 정보(이력 이어받기), 에이전트 호출별 시간·턴·비용, 누적 비용, 승인 대기 안내 (끝의 안내 문구는 Actions 기준 — 로컬에서는 D절의 터미널 명령으로 승인) |
 | `tail -5 runs/$(TZ=Asia/Seoul date +%y%m%d)/trace.jsonl` | 가장 최근 도구 호출 5개 — 지금 무엇을 하는 중인지 |
-| `open runs/$(TZ=Asia/Seoul date +%y%m%d)/report.html` | 실행 화면(브라우저): 상태·trace·시간·비용·리뷰·카드·승인 칸 |
+| `open runs/$(TZ=Asia/Seoul date +%y%m%d)/live.html` | **실시간 상태**(브라우저): 지금 하는 일(수집 중 패킷 수 / 에이전트 호출 n/12)·경과 시간, 항목 상태, 누적 비용, 최근 도구 호출 40줄. 도구 호출마다 갱신되고 실행 중에는 10초마다 스스로 새로 고침, 멈추면 새로 고침도 멈춤. 20분 넘게 갱신이 없으면 경고. 로컬 실행 전용(레포·사이트에는 안 올림) |
+| `open runs/$(TZ=Asia/Seoul date +%y%m%d)/report.html` | 실행 리포트(브라우저): 상태·trace·시간·비용·리뷰·카드·승인 칸. 에이전트 호출이 끝날 때마다 다시 만들어지고(W05 시작 전까지), 진행 중에는 30초마다 스스로 새로 고침 |
 | `open episodes/$(TZ=Asia/Seoul date +%y%m%d)_oss-trending/index.html` | 오늘 카드 8장과 게시용 캡션 한 페이지 보기 (W04 이후) |
 
 날짜를 넘겨 지난 주기를 볼 때는 `$(TZ=Asia/Seoul date +%y%m%d)` 자리에 `261215` 처럼 주기를 직접 적습니다.
@@ -241,7 +243,8 @@ gh run view <실행 ID> -R <계정>/trending-oss-cards --log-failed   # 실패�
 | `tools/render_png.py` | W05 | 카드 HTML | PNG + `render.json`(넘침·잘림·폰트) | Playwright 없으면 exit 2 + 설치 안내, 넘침은 기록해 W04 로 되돌림 | `.venv` 안에서만 |
 | `tools/trace.py` | 모든 도구 호출 뒤 | 단계·도구·이유·요약 | `runs/<c>/trace.jsonl` | — | 하네스 파일만 |
 | `tools/recent_featured.py` | W03 선정 전 | 주기, 지난 7일 `runs/*/plan.md` '## 선정' 표 | 최근 소개 레포·마지막 소개 주기·오늘 판정·+1일 (표 또는 `--json`) | 표를 못 읽은 주기는 건너뛰고 경고, 지난 주기 없으면 빈 목록 | 읽기 전용 |
-| `tools/report_run.py` | 루프마다 | trace·cost·상태·리뷰 | `runs/<c>/report.html` (+ 카드 한 페이지 보기) | — | 하네스 파일만 |
+| `tools/report_run.py` | 에이전트 호출 끝마다(W05 전, `--progress`)·W05·승인 | trace·cost·상태·리뷰 | `runs/<c>/report.html` (+ 카드 한 페이지 보기) | — | 하네스 파일만 |
+| `tools/live_status.py` | trace 한 줄마다(`trace.py` 가 부름)·run_daily 단계 시작/끝·수집 중 15초마다 | 상태·`live_run.json`·trace·cost·수집 진행 | `runs/<c>/live.html` (검사·리뷰 대상 아님) | 실패해도 경고만, 실행은 계속 | 하네스 파일만 |
 | `scripts/work_gate.py` | 상태 전이 | `start / precheck / verify / approve / block / cycle` | `work_items.json` | 기준 미충족이면 FAIL + FIX 안내 | `approve`·`cycle` 은 **사람만** (훅·settings deny 로 에이전트 차단) |
 | `tools/build_site.py`·`ci_summary.py` | Actions | 저장된 결과 | Pages 사이트, Actions 요약 | — | 읽기 전용 |
 

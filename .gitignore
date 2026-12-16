@@ -8,3 +8,6 @@ __pycache__/
 _site/
 runs/*/agent_logs/
 runs/*/radar/review_parts/
+runs/*/live.html
+runs/*/live.html.tmp
+runs/*/live_run.json

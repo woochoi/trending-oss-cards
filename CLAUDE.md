@@ -5,7 +5,7 @@
 ## 빠른 시작
 - `./init.sh` — 상태 확인 + 다음 작업 안내 (세션마다 먼저)
 - `python3 scripts/work_gate.py status | next | start <ID> | precheck <ID> | verify <ID>`
-- 매일 무인 루프: `./tools/run_daily.sh` (승인 대기에서 멈춤) · 실행 화면: `runs/<YYMMDD>/report.html` · 설치: `docs/SETUP.md`
+- 매일 무인 루프: `./tools/run_daily.sh` (승인 대기에서 멈춤) · 실행 화면: `runs/<YYMMDD>/report.html` · 실시간: `runs/<YYMMDD>/live.html` · 설치: `docs/SETUP.md`
 
 ## 이 일은 이렇게 시작한다
 - 작업 요청("다음 거 해줘", "이어서", "리뷰 반영해서 다시")은 항상 `oss-trending-cardnews-orchestrator` 스킬로 시작한다.

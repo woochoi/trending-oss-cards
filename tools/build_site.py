@@ -19,7 +19,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"agent_logs", "review_parts", "__pycache__"}  # 원본 에이전트 출력·중간 산출물은 공개하지 않는다
-SKIP_FILES = {".DS_Store"}
+SKIP_FILES = {".DS_Store", "live.html", "live.html.tmp", "live_run.json"}  # 실시간 상태는 로컬 실행 중에만 의미가 있다
 
 
 def load(path, default=None):

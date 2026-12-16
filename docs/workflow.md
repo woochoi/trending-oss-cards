@@ -31,6 +31,7 @@ start → [planner] 계약 → [작성 담당] 작성 → precheck(결정적 검
 | `report_run.py` | W05, 수시 (부를 때마다 `build_episode_page.py` 도 같이 실행) | runs/ 쓰기 |
 | `build_episode_page.py` | W05 렌더 뒤, 수시 | episodes/{cycle}_oss-trending/index.html 쓰기 — 카드 01~NN 한 페이지 + 게시용 캡션 |
 | `trace.py` | 모든 도구 호출 뒤 | runs/{cycle}/trace.jsonl 추가 |
+| `live_status.py` | trace 마다(trace.py 가 부름)·run_daily 단계마다 | runs/{cycle}/live.html 쓰기 — 실시간 관찰용, 검사·리뷰 대상 아님 |
 | `recent_featured.py` | W03 선정 전 | 읽기 전용 — 지난 7일 runs/*/plan.md '## 선정' 표에서 최근 소개 레포 목록 |
 | `run_daily.py` / `run_daily.sh` | 매일 무인 루프 | claude -p, cost.jsonl |
 | `check_env.py` | init.sh | 읽기 전용 |
