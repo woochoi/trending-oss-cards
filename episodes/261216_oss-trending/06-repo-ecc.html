@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>06 REPO 04 · affaan-m/ECC</title>
+<link rel="stylesheet" href="../../inputs/design/styles/card.css">
+<style>
+  /* 한국어 단어 중간 줄바꿈 방지 (레포 이름은 아래 break-all 유지) */
+  body { word-break: keep-all; overflow-wrap: break-word; }
+  .eyebrow { margin-bottom: 18px; }
+  .repo-name {
+    font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+    word-break: break-all;
+    margin-bottom: 16px;
+  }
+  .repo-what {
+    font-size: 28px;
+    font-weight: 600;
+    color: #D4D4D4;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+  }
+  .token-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .token-row {
+    padding: 24px 30px;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-elevated);
+    position: relative;
+  }
+  .token-row.good { background: var(--good-bg); border-color: var(--good-border); }
+  .token-row.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+  .token-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .token-label {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #E5E5E5;
+  }
+  .token-multi {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-feature-settings: "tnum";
+  }
+  .token-row.good .token-multi { color: var(--good-text); }
+  .token-row.bad .token-multi { color: #FF8A5C; }
+  .token-note {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .ctrl {
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    text-align: center;
+  }
+  .ctrl .num {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+  }
+  .ctrl .name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .ctrl .name.overlap { font-size: 21px; line-height: 1.35; }
+  .ctrl .sub {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header class="card-header">
+    <div class="card-header-left">
+      <img src="../../inputs/design/logo.svg" class="logo" alt="GitHub">
+      <span class="label">오픈소스 트렌딩 데일리</span>
+    </div>
+    <div class="card-header-right">#2026.12.16 GitHub Trending</div>
+  </header>
+
+  <div class="page-number">06</div>
+
+  <section class="card-body">
+    <div class="eyebrow">REPO 04 · 편입 후보</div>
+    <h2 class="repo-name">affaan-m/ECC</h2>
+    <p class="repo-what"><span style="white-space:nowrap">Claude Code</span>, Codex용 스킬, 훅, 메모리, 보안을 묶은 에이전트 하네스입니다.</p>
+
+    <div class="token-compare">
+      <div class="token-row good">
+        <div class="token-row-head">
+          <div class="token-label">왜 지금 뜨나</div>
+          <div class="token-multi">+1일 +600 · +7일 쌓는 중</div>
+        </div>
+        <div class="token-note">일간 트렌딩 16위로, 하루 별이 600개 늘었습니다.</div>
+      </div>
+      <div class="token-row bad">
+        <div class="token-row-head">
+          <div class="token-label">써도 되나 · 주의점</div>
+          <div class="token-multi">편입 후보</div>
+        </div>
+        <div class="token-note">열린 bug 라벨 18개가 있고 최근 이슈에 훅, 워크플로 관련 열린 버그가 있습니다. 이슈 위험은 중간입니다. 스캔 결과는 SAFE 8, 탐지 범주 Agent Snooping×1입니다.</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <div class="num">겹치는 내 작업</div>
+        <div class="name overlap"><span style="white-space:nowrap">Claude Code 확장</span>, <span style="white-space:nowrap">MCP 서버</span>, <span style="white-space:nowrap">타 에이전트 CLI</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="num">적합도</div>
+        <div class="name">적합</div>
+        <div class="sub">에이전트 검토 결과</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">이슈 위험</div>
+        <div class="name">중간</div>
+        <div class="sub">열린 bug 라벨 18개</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">SkillSpector</div>
+        <div class="name">SAFE 8</div>
+        <div class="sub">Agent Snooping×1</div>
+      </div>
+    </div>
+
+    <div class="bottom-banner">
+      써도 되나? 써 볼 만함 — 훅은 하나씩 켜 보며 확인
+    </div>
+  </section>
+</div>
+</body>
+</html>

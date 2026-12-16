@@ -1,0 +1,34 @@
+[
+ {
+  "repo": "doorlessai/explainer-video",
+  "packet": "packets/doorlessai__explainer-video.md"
+ },
+ {
+  "repo": "NousResearch/hermes-agent",
+  "packet": "packets/NousResearch__hermes-agent.md"
+ },
+ {
+  "repo": "sybil-solutions/inference-optimisation-skill",
+  "packet": "packets/sybil-solutions__inference-optimisation-skill.md"
+ },
+ {
+  "repo": "walidboulanouar/freefall",
+  "packet": "packets/walidboulanouar__freefall.md"
+ },
+ {
+  "repo": "BaaRai/ARTEX",
+  "packet": "packets/BaaRai__ARTEX.md"
+ },
+ {
+  "repo": "PopostAI/popost",
+  "packet": "packets/PopostAI__popost.md"
+ },
+ {
+  "repo": "yetone/magpie",
+  "packet": "packets/yetone__magpie.md"
+ },
+ {
+  "repo": "51bodila/awesome-chatgpt-trading",
+  "packet": "packets/51bodila__awesome-chatgpt-trading.md"
+ }
+]

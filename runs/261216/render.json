@@ -1,0 +1,93 @@
+{
+ "cycle": "261216",
+ "cards": [
+  {
+   "file": "01-cover.html",
+   "png": "episodes/261216_oss-trending/images/01-cover.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 1102
+  },
+  {
+   "file": "02-hook.html",
+   "png": "episodes/261216_oss-trending/images/02-hook.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 701
+  },
+  {
+   "file": "03-repo-orca.html",
+   "png": "episodes/261216_oss-trending/images/03-repo-orca.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 702
+  },
+  {
+   "file": "04-repo-rea.html",
+   "png": "episodes/261216_oss-trending/images/04-repo-rea.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 701
+  },
+  {
+   "file": "05-repo-context-mode.html",
+   "png": "episodes/261216_oss-trending/images/05-repo-context-mode.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 705
+  },
+  {
+   "file": "06-repo-ecc.html",
+   "png": "episodes/261216_oss-trending/images/06-repo-ecc.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 705
+  },
+  {
+   "file": "07-summary.html",
+   "png": "episodes/261216_oss-trending/images/07-summary.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 698
+  },
+  {
+   "file": "08-cta.html",
+   "png": "episodes/261216_oss-trending/images/08-cta.png",
+   "ok": true,
+   "clipped": [],
+   "overflow": false,
+   "font_ok": true,
+   "failed_requests": [],
+   "error": null,
+   "ms": 697
+  }
+ ]
+}

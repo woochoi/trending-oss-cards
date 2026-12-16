@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>실행 리포트 261216</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#e3e3e3;--acc:#E8590C;--bad:#c92a2a;--ok:#2b8a3e}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eee;--mute:#999;--line:#2c2c2c}}
+body{font-family:-apple-system,'Pretendard',sans-serif;background:var(--bg);color:var(--fg);margin:32px;max-width:1280px}
+h1{font-size:24px} h2{font-size:18px;margin-top:32px;border-bottom:2px solid var(--acc);padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .num{text-align:right;font-variant-numeric:tabular-nums}
+.st-done{color:var(--ok)} .st-blocked,.fail{color:var(--bad)} .st-awaiting_approval{color:var(--acc);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.grid figure{margin:0} .grid img{width:100%;border:1px solid var(--line);border-radius:6px} figcaption{font-size:12px;color:var(--mute)}
+.muted{color:var(--mute)} pre{white-space:pre-wrap;font-size:12px}
+.gate{border:2px solid var(--acc);border-radius:10px;padding:16px 20px;margin:20px 0}
+.cap{position:relative;margin:6px 0 14px} .cap pre{font-family:inherit;white-space:pre-wrap;padding-right:96px;background:rgba(127,127,127,.12);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.6;max-height:360px;overflow:auto;margin:0}
+.cap button{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:4px 10px;cursor:pointer}
+.src{margin:6px 0 14px;padding-left:20px;font-size:14px;line-height:1.7} .src a{color:var(--acc)}
+.rev{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:6px 0 14px;font-size:14px} .rev ul{margin:4px 0 8px}
+.verdict{font-weight:700;font-size:15px} .verdict.ok{color:var(--ok)} .verdict.fail{color:var(--bad)}
+.picks{margin:6px 0 14px;font-size:13px} .picks .ok{color:var(--ok)} .picks th,.picks td:not(:last-child){white-space:nowrap}
+.gate.blocked{border-color:var(--bad)} .gate-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:8px 0 14px} .gate h3{margin:0 0 8px;font-size:17px}
+.gate ul{margin:6px 0 12px;padding-left:20px;font-size:14px}
+.cmd{display:flex;align-items:center;gap:8px;margin:6px 0} .cmd .lbl{min-width:110px;font-size:13px;color:var(--mute)}
+.cmd code{flex:1;background:rgba(127,127,127,.12);border-radius:6px;padding:8px 10px;font-size:14px}
+.cmd input{width:180px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:7px 8px;font-size:14px}
+.cmd code.empty{color:var(--mute)}
+.cmd button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:6px 10px;cursor:pointer}
+</style></head><body>
+<h1>오픈소스 트렌딩 카드뉴스 — 실행 리포트 261216</h1>
+<p class="muted">생성 2026-12-16T13:26:37+09:00 · 이 화면은 기록을 보여 주기만 한다. 승인은 터미널에서 <code>python3 scripts/work_gate.py approve &lt;ID&gt; --by &lt;이름&gt;</code></p>
+<p class='muted'>지금 사람이 승인할 항목은 없습니다. 모든 항목이 끝났습니다.</p>
+<h2>① 작업 항목</h2><table><tr><th>ID</th><th>작업</th><th>상태</th><th>사람 승인</th><th>증거</th></tr>
+<tr><td>W01</td><td>수집·스캔 (collect)</td><td class='st-done'>done</td><td>-</td><td class='muted'>2026-12-16T12:45:15 </td></tr>
+<tr><td>W02</td><td>에이전트 드릴다운</td><td class='st-done'>done</td><td>예</td><td class='muted'>2026-12-16T12:49:34 woochoi</td></tr>
+<tr><td>W03</td><td>판정·Top N 선정·기획</td><td class='st-done'>done</td><td>-</td><td class='muted'>2026-12-16T13:10:02 </td></tr>
+<tr><td>W04</td><td>카드 원고·HTML 작성</td><td class='st-done'>done</td><td>-</td><td class='muted'>2026-12-16T13:17:58 </td></tr>
+<tr><td>W05</td><td>PNG 렌더·실행 리포트</td><td class='st-done'>done</td><td>예</td><td class='muted'>2026-12-16T13:21:55 woochoi</td></tr>
+</table>
+<h2>② 단계별 시간·토큰·비용</h2><table><tr><th>단계</th><th class='num'>에이전트 실행</th><th class='num'>에이전트 시간</th><th class='num'>도구 시간(trace)</th><th class='num'>턴</th><th class='num'>입력 토큰</th><th class='num'>출력 토큰</th><th class='num'>비용(USD)</th><th class='num'>오류</th></tr>
+<tr><td>W01</td><td class='num'>1</td><td class='num'>59.6초</td><td class='num'>15.8분</td><td class='num'>15</td><td class='num'>836,366</td><td class='num'>3,308</td><td class='num'>0.811</td><td class='num '>0</td></tr>
+<tr><td>W02</td><td class='num'>1</td><td class='num'>75.4초</td><td class='num'>75.4초</td><td class='num'>6</td><td class='num'>498,074</td><td class='num'>4,626</td><td class='num'>2.797</td><td class='num '>0</td></tr>
+<tr><td>W03</td><td class='num'>1</td><td class='num'>84.0초</td><td class='num'>84.1초</td><td class='num'>7</td><td class='num'>483,461</td><td class='num'>4,959</td><td class='num'>2.103</td><td class='num '>0</td></tr>
+<tr><td>W04</td><td class='num'>2</td><td class='num'>7.9분</td><td class='num'>7.9분</td><td class='num'>26</td><td class='num'>1,336,103</td><td class='num'>13,815</td><td class='num'>3.998</td><td class='num '>0</td></tr>
+<tr><td>W05</td><td class='num'>1</td><td class='num'>4.0분</td><td class='num'>4.1분</td><td class='num'>15</td><td class='num'>829,787</td><td class='num'>8,072</td><td class='num'>2.053</td><td class='num '>0</td></tr>
+<tr><th>합계</th><th></th><th class='num'>15.6분</th><th></th><th></th><th class='num'>3,983,791</th><th class='num'>34,780</th><th class='num'>11.761</th><th></th></tr></table>
+<h2>③ 수집·판정</h2>
+<p>풀 1341 · 평가 25 · 드릴다운 큐 8 · 이력 261215 · 수집 14.8분 · 판정 {&quot;편입 후보&quot;: 8, &quot;보류&quot;: 9, &quot;관찰&quot;: 4, &quot;차단&quot;: 2, &quot;제외&quot;: 2}</p>
+<p><a href='radar/dashboard.html'>레이더 대시보드 열기</a></p>
+<h2>④ 선정 (plan.md)</h2>
+<table><tr><th>레포</th><th>판정</th><th class='num'>+1일</th><th class='num'>+7일</th><th class='num'>관련도</th><th>SkillSpector</th><th>적합도</th></tr><tr><td><a href='https://github.com/stablyai/orca'>stablyai/orca</a></td><td>관찰</td><td class='num'>+3,402</td><td class='num'>쌓는 중</td><td class='num'>100</td><td>SAFE</td><td>적합</td></tr><tr><td><a href='https://github.com/morluto/rea'>morluto/rea</a></td><td>편입 후보</td><td class='num'>+1,142</td><td class='num'>쌓는 중</td><td class='num'>100</td><td>SAFE</td><td>부분</td></tr><tr><td><a href='https://github.com/mksglu/context-mode'>mksglu/context-mode</a></td><td>편입 후보</td><td class='num'>+944</td><td class='num'>쌓는 중</td><td class='num'>100</td><td>SAFE</td><td>적합</td></tr><tr><td><a href='https://github.com/affaan-m/ECC'>affaan-m/ECC</a></td><td>편입 후보</td><td class='num'>+600</td><td class='num'>쌓는 중</td><td class='num'>100</td><td>SAFE</td><td>적합</td></tr></table>
+<p class='muted'>원문: <a href='plan.md'>plan.md</a> · 숫자는 candidates.json 실제 값</p>
+<h2>⑤ 카드 (최종 결과물)</h2>
+<p><a href='../../episodes/261216_oss-trending/index.html'><b>카드 8장 한 페이지로 보기 (index.html)</b></a> — 01부터 순서대로 이어서, 맨 아래 게시용 캡션</p>
+<div class='grid'><figure><a href='../../episodes/261216_oss-trending/images/01-cover.png'><img src='../../episodes/261216_oss-trending/images/01-cover.png' alt='01-cover.html' loading='lazy'></a><figcaption>01-cover.html · <a href='../../episodes/261216_oss-trending/01-cover.html'>HTML</a></figcaption></figure><figure><a href='../../episodes/261216_oss-trending/images/02-hook.png'><img src='../../episodes/261216_oss-trending/images/02-hook.png' alt='02-hook.html' loading='lazy'></a><figcaption>02-hook.html · <a href='../../episodes/261216_oss-trending/02-hook.html'>HTML</a></figcaption></figure><figure><a href='../../episodes/261216_oss-trending/images/03-repo-orca.png'><img src='../../episodes/261216_oss-trending/images/03-repo-orca.png' alt='03-repo-orca.html' loading='lazy'></a><figcaption>03-repo-orca.html · <a href='../../episodes/261216_oss-trending/03-repo-orca.html'>HTML</a></figcaption></figure><figure><a href='../../episodes/261216_oss-trending/images/04-repo-rea.png'><img src='../../episodes/261216_oss-trending/images/04-repo-rea.png' alt='04-repo-rea.html' loading='lazy'></a><figcaption>04-repo-rea.html · <a href='../../episodes/261216_oss-trending/04-repo-rea.html'>HTML</a></figcaption></figure><figure><a href='../../episodes/261216_oss-trending/images/05-repo-context-mode.png'><img src='../../episodes/261216_oss-trending/images/05-repo-context-mode.png' alt='05-repo-context-mode.html' loading='lazy'></a><figcaption>05-repo-context-mode.html · <a href='../../episodes/261216_oss-trending/05-repo-context-mode.html'>HTML</a></figcaption></figure><figure><a href='../../episodes/261216_oss-trending/images/06-repo-ecc.png'><img src='../../episodes/261216_oss-trending/images/06-repo-ecc.png' alt='06-repo-ecc.html' loading='lazy'></a><figcaption>06-repo-ecc.html · <a href='../../episodes/261216_oss-trending/06-repo-ecc.html'>HTML</a></figcaption></figure><figure><a href='../../episodes/261216_oss-trending/images/07-summary.png'><img src='../../episodes/261216_oss-trending/images/07-summary.png' alt='07-summary.html' loading='lazy'></a><figcaption>07-summary.html · <a href='../../episodes/261216_oss-trending/07-summary.html'>HTML</a></figcaption></figure><figure><a href='../../episodes/261216_oss-trending/images/08-cta.png'><img src='../../episodes/261216_oss-trending/images/08-cta.png' alt='08-cta.html' loading='lazy'></a><figcaption>08-cta.html · <a href='../../episodes/261216_oss-trending/08-cta.html'>HTML</a></figcaption></figure></div>
+<p><a href='../../episodes/261216_oss-trending/content.md'>원고·캡션 (content.md)</a></p>
+<h2>⑥ Trace (도구 호출 기록)</h2><table><tr><th>시각</th><th>단계</th><th>도구</th><th>이유</th><th>상태</th><th class='num'>시간</th><th>결과</th></tr>
+<tr><td class='muted'>12:44:27</td><td>W01</td><td>oss_radar.collect</td><td>오늘 주기 수집·스캔</td><td class=''>ok</td><td class='num'>14.8분</td><td>풀 1341 · 평가 25 · 드릴다운 큐 8 · 이력 261215</td></tr>
+<tr><td class='muted'>12:44:35</td><td>W01</td><td>work_gate</td><td>다음 항목 W01 시작</td><td class=''>ok</td><td class='num'>-</td><td>start W01</td></tr>
+<tr><td class='muted'>12:44:37</td><td>W01</td><td>radar_step.collect</td><td></td><td class=''>skip</td><td class='num'>-</td><td>이미 수집됨, 건너뜀</td></tr>
+<tr><td class='muted'>12:44:42</td><td>W01</td><td>radar_step</td><td>W01 수집·스캔 실행</td><td class=''>ok</td><td class='num'>-</td><td>collect exit 0</td></tr>
+<tr><td class='muted'>12:45:06</td><td>W01</td><td>radar 결과 읽기/검사</td><td>W01 요약·검사</td><td class=''>ok</td><td class='num'>-</td><td>collect_exit 0, pool 1341, 평가 25, 큐 8, 이력 261215 이어받음, check_deliverable PASS</td></tr>
+<tr><td class='muted'>12:45:15</td><td>W01</td><td>work_gate</td><td>W01 완료 판정</td><td class=''>ok</td><td class='num'>-</td><td>precheck+verify W01</td></tr>
+<tr><td class='muted'>12:45:30</td><td>W01</td><td>claude -p (orchestrator)</td><td>run_daily 루프</td><td class=''>ok</td><td class='num'>59.6초</td><td>W01 (collection and scan) for cycle 261216 is finished, and `work_gate.py verify W01` passed.
+
+- **Collection:** the results for 261216 were already there when </td></tr>
+<tr><td class='muted'>12:45:58</td><td>W02</td><td>Write</td><td>W02 실행 계약 갱신</td><td class=''>ok</td><td class='num'>-</td><td>artifacts/contracts/W02.md 261216 주기 계약 작성</td></tr>
+<tr><td class='muted'>12:46:14</td><td>W02</td><td>drilldown</td><td>패킷 판정</td><td class=''>ok</td><td class='num'>-</td><td>레포 2개: 적합 0·부분 2·부적합 0</td></tr>
+<tr><td class='muted'>12:46:18</td><td>W02</td><td>drilldown</td><td>패킷 판정</td><td class=''>ok</td><td class='num'>-</td><td>묶음2 레포 2개: 적합 0·부분 2·부적합 0</td></tr>
+<tr><td class='muted'>12:46:21</td><td>W02</td><td>drilldown</td><td>패킷 판정</td><td class=''>ok</td><td class='num'>-</td><td>묶음4 레포 2개: 적합 1·부분 0·부적합 1</td></tr>
+<tr><td class='muted'>12:46:26</td><td>W02</td><td>radar_step.merge-review</td><td></td><td class=''>ok</td><td class='num'>-</td><td>묶음 4개 → 8건</td></tr>
+<tr><td class='muted'>12:46:28</td><td>W02</td><td>merge-review</td><td>병렬 드릴다운 병합</td><td class=''>ok</td><td class='num'>-</td><td>agent_review.json 8건(묶음 4)</td></tr>
+<tr><td class='muted'>12:47:57</td><td>W02</td><td>verify</td><td>라운드 2 재작업</td><td class=''>ok</td><td class='num'>-</td><td>R1 반려: 리뷰 REQUEST_CHANGES(F1 열린/전체 이슈 4건)</td></tr>
+<tr><td class='muted'>12:48:13</td><td>W02</td><td>drilldown</td><td>패킷 판정(F1 반영)</td><td class=''>ok</td><td class='num'>-</td><td>묶음1 레포 2개: 적합 0·부분 2·부적합 0</td></tr>
+<tr><td class='muted'>12:48:15</td><td>W02</td><td>drilldown</td><td>패킷 판정</td><td class=''>ok</td><td class='num'>-</td><td>묶음2 레포 2개: 적합 0·부분 2·부적합 0</td></tr>
+<tr><td class='muted'>12:48:20</td><td>W02</td><td>drilldown</td><td>패킷 판정</td><td class=''>ok</td><td class='num'>-</td><td>묶음3: 레포 2개 부분 2</td></tr>
+<tr><td class='muted'>12:48:33</td><td>W02</td><td>radar_step.merge-review</td><td></td><td class=''>ok</td><td class='num'>-</td><td>묶음 4개 → 8건</td></tr>
+<tr><td class='muted'>12:49:34</td><td>W02</td><td>verify</td><td>W02 판정</td><td class=''>ok</td><td class='num'>-</td><td>R2 리뷰 APPROVE 후 verify</td></tr>
+<tr><td class='muted'>12:49:47</td><td>W02</td><td>claude -p (orchestrator)</td><td>run_daily 루프</td><td class=''>ok</td><td class='num'>75.4초</td><td>W02(261216 주기)는 verify를 통과했고, 지금 사람 승인①을 기다리고 있습니다. W03로는 넘어가지 않았습니다.
+
+진행은 두 라운드였습니다. 1라운드에서 판정 8건을 하나로 합치고 사전 검사는 통과했지만, 독립 리뷰에서 반려됐습니다. 패킷의 &quot;전체 N개&quot;(열린 이슈와 닫힌 </td></tr>
+<tr><td class='muted'>12:49:47</td><td>W05</td><td>report_run</td><td></td><td class=''>ok</td><td class='num'>-</td><td>리포트 생성 (trace 20줄, 비용 기록 2건, 카드 0장)</td></tr>
+<tr><td class='muted'>13:02:15</td><td>W05</td><td>report_run</td><td></td><td class=''>ok</td><td class='num'>-</td><td>리포트 생성 (trace 21줄, 비용 기록 2건, 카드 0장)</td></tr>
+<tr><td class='muted'>13:06:11</td><td>W03</td><td>Write</td><td>W03 실행 계약 작성</td><td class=''>ok</td><td class='num'>-</td><td>artifacts/contracts/W03.md 를 261216 기준으로 덮어씀</td></tr>
+<tr><td class='muted'>13:06:25</td><td>W03</td><td>oss_radar.finalize</td><td>사람 승인① 이후 판정 확정</td><td class=''>ok</td><td class='num'>0.1초</td><td>편입 후보 8 · 보류 9 · 관찰 4 · 차단 2 · 제외 2</td></tr>
+<tr><td class='muted'>13:07:03</td><td>W03</td><td>select</td><td>W03 선정 기록</td><td class=''>ok</td><td class='num'>-</td><td>finalize 실행, 풀 편입후보8·관찰4, 1일 증가량 순 orca·rea·context-mode·ECC 선정, freefall 은 겹침 약해 제외, 차단·제외 미기재</td></tr>
+<tr><td class='muted'>13:10:18</td><td>W03</td><td>claude -p (orchestrator)</td><td>run_daily 루프</td><td class=''>ok</td><td class='num'>84.0초</td><td>W03 is finished for cycle 261216: `work_gate.py verify W03` passed on the second round and W03 is now `done`.
+
+**What was picked (`runs/261216/plan.md`)**
+- I r</td></tr>
+<tr><td class='muted'>13:11:11</td><td>W04</td><td>Write</td><td>W04 실행 계약 작성</td><td class=''>ok</td><td class='num'>-</td><td>artifacts/contracts/W04.md 를 261216 기준으로 덮어씀</td></tr>
+<tr><td class='muted'>13:13:24</td><td>W04</td><td>write</td><td>카드 작성</td><td class=''>ok</td><td class='num'>-</td><td>카드 8장+content.md, 레포 orca·rea·context-mode·ECC, 261215 카드 복사 후 숫자·날짜·주의점 교체</td></tr>
+<tr><td class='muted'>13:13:24</td><td>W04</td><td>check</td><td>숫자·구조 검증</td><td class=''>ok</td><td class='num'>-</td><td>check_stage cards PASS, 조사·금지어·이전 숫자 grep 0줄</td></tr>
+<tr><td class='muted'>13:13:28</td><td>W04</td><td>precheck</td><td>완료 전 사전 검사</td><td class=''>ok</td><td class='num'>-</td><td>PASS 4, FAIL 0, INFO 1(리뷰 필요)</td></tr>
+<tr><td class='muted'>13:15:35</td><td>W04</td><td>claude -p (orchestrator)</td><td>run_daily 루프</td><td class=''>ok</td><td class='num'>5.3분</td><td>W04는 끝나지 않았습니다. 독립 리뷰에서 반려돼 `verify W04`가 실패했고, 수정 라운드는 돌리지 못한 채 멈췄습니다.
+
+**이번에 한 것 (주기 261216 그대로)**
+- **계약:** planner가 `artifacts/contracts/W04.md`를 261216 기준으</td></tr>
+<tr><td class='muted'>13:18:06</td><td>W04</td><td>verify</td><td>W04 2라운드 리뷰 반영 후 완료 판정</td><td class=''>ok</td><td class='num'>-</td><td>R2 card-writer 수정 → precheck FAIL 0 → review APPROVE → verify PASS done</td></tr>
+<tr><td class='muted'>13:18:14</td><td>W04</td><td>claude -p (orchestrator)</td><td>run_daily 루프</td><td class=''>ok</td><td class='num'>2.6분</td><td>W04(카드 원고·HTML 작성)를 2라운드에서 마쳤고, `work_gate.py verify W04` 를 통과했습니다. 주기는 261216 그대로 두었습니다.
+
+- **수정 (card-writer):** 1라운드에서 반려된 지적 4건을 고쳤습니다.
+  - 표지의 &quot;TOP4&quot;를 &quot;4선&quot;</td></tr>
+<tr><td class='muted'>13:18:23</td><td>W05</td><td>work_gate</td><td>W05 시작</td><td class=''>ok</td><td class='num'>-</td><td>start W05</td></tr>
+<tr><td class='muted'>13:18:45</td><td>W05</td><td>Write</td><td>주기 전환에 따른 계약 덮어쓰기</td><td class=''>ok</td><td class='num'>-</td><td>W05 계약 261216 주기용 작성</td></tr>
+<tr><td class='muted'>13:19:05</td><td>W05</td><td>render_png</td><td>카드 HTML → PNG</td><td class=''>ok</td><td class='num'>6.7초</td><td>8/8 정상</td></tr>
+<tr><td class='muted'>13:19:09</td><td>W05</td><td>render_png</td><td>W04 카드 HTML 을 게시용 PNG 로 변환</td><td class=''>ok</td><td class='num'>-</td><td>8/8 PNG 렌더 정상, render.json 기록</td></tr>
+<tr><td class='muted'>13:19:29</td><td>W05</td><td>report_run</td><td></td><td class=''>ok</td><td class='num'>-</td><td>리포트 생성 (trace 37줄, 비용 기록 5건, 카드 8장)</td></tr>
+<tr><td class='muted'>13:19:31</td><td>W05</td><td>report_run</td><td>썸네일 8장·trace·비용 포함 리포트 갱신</td><td class=''>ok</td><td class='num'>-</td><td>runs/261216/report.html 렌더 후 재생성</td></tr>
+<tr><td class='muted'>13:19:34</td><td>W05</td><td>check_stage</td><td>W05 결정적 검사</td><td class=''>ok</td><td class='num'>-</td><td>render PASS 14/14</td></tr>
+<tr><td class='muted'>13:19:41</td><td>W05</td><td>precheck</td><td>독립 리뷰 전 사전 검사</td><td class=''>ok</td><td class='num'>-</td><td>precheck W05 PASS, 리뷰 대기</td></tr>
+<tr><td class='muted'>13:21:57</td><td>W05</td><td>work_gate</td><td>W05 판정</td><td class=''>ok</td><td class='num'>-</td><td>verify PASS → awaiting_approval, review APPROVE</td></tr>
+<tr><td class='muted'>13:22:15</td><td>W05</td><td>claude -p (orchestrator)</td><td>run_daily 루프</td><td class=''>ok</td><td class='num'>4.0분</td><td>W05 통과: verify 가 PASS 했고, 이제 게시 전 사람 승인② 를 기다리는 중이에요. 승인과 인스타 게시는 하지 않았어요.
+
+```
+[승인 요청] W05 PNG 렌더·실행 리포트
+- 결과물: runs/261216/report.html, episodes/261216_oss-tr</td></tr>
+<tr><td class='muted'>13:22:15</td><td>W05</td><td>report_run</td><td></td><td class=''>ok</td><td class='num'>-</td><td>리포트 생성 (trace 43줄, 비용 기록 6건, 카드 8장)</td></tr>
+<tr><td class='muted'>13:26:37</td><td>W05</td><td>report_run</td><td></td><td class=''>ok</td><td class='num'>-</td><td>리포트 생성 (trace 44줄, 비용 기록 6건, 카드 8장)</td></tr>
+</table><script>
+function sq(s){return "'" + s.replace(/'/g, "'\\''") + "'";}
+function fillCmd(inp, noSync){
+  var row = inp.closest('.cmd'), code = row.querySelector('code'), v = inp.value.trim();
+  if (inp.dataset.key && !noSync) {
+    document.querySelectorAll('.cmd input[data-key="' + inp.dataset.key + '"]').forEach(function(o){
+      if (o !== inp) { o.value = inp.value; fillCmd(o, true); }
+    });
+  }
+  code.textContent = v ? row.dataset.tpl.split('{V}').join(sq(v)) : row.dataset.tpl.split('{V}').join('<' + inp.placeholder + '>');
+  code.classList.toggle('empty', !v);
+  if (inp.dataset.key) { try { localStorage.setItem('cardnews.' + inp.dataset.key, v); } catch (e) {} }
+}
+function copyCmd(btn){
+  var row = btn.closest('.cmd'), inp = row.querySelector('input');
+  if (inp && !inp.value.trim()) { inp.focus(); btn.textContent = '먼저 입력'; return; }
+  navigator.clipboard.writeText(row.querySelector('code').textContent).then(function(){ btn.textContent = '복사됨 — 터미널에 붙여 넣기'; });
+}
+document.querySelectorAll('.cmd input[data-key]').forEach(function(inp){
+  try { var v = localStorage.getItem('cardnews.' + inp.dataset.key); if (v) { inp.value = v; fillCmd(inp); } } catch (e) {}
+});
+</script></body></html>

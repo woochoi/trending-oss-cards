@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>08 CTA · 저장</title>
+<link rel="stylesheet" href="../../inputs/design/styles/card.css">
+<style>
+  /* 한국어 단어 중간 줄바꿈 방지 (레포 이름은 아래 break-all 유지) */
+  body { word-break: keep-all; overflow-wrap: break-word; }
+  .cta-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 0;
+  }
+  .cta-title {
+    font-size: 84px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+  .cta-sub {
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 36px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  .course-banner {
+    margin-top: 96px;
+    width: 100%;
+    padding: 30px 28px;
+    text-align: center;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 20px;
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header class="card-header">
+    <div class="card-header-left">
+      <img src="../../inputs/design/logo.svg" class="logo" alt="GitHub">
+      <span class="label">오픈소스 트렌딩 데일리</span>
+    </div>
+    <div class="card-header-right">#2026.12.16 GitHub Trending</div>
+  </header>
+
+  <div class="page-number">08</div>
+
+  <section class="cta-body">
+    <h2 class="cta-title">
+      <span class="accent">저장해 두고,</span><br>
+      내 환경에 맞는<br>레포부터 읽어 보세요
+    </h2>
+    <p class="cta-sub">
+      설치 전에 스캔 결과와 이슈를<br>
+      직접 확인하세요
+    </p>
+
+    <div class="course-banner">
+      오픈소스 트렌딩 데일리 · 매일 업데이트
+    </div>
+  </section>
+</div>
+</body>
+</html>

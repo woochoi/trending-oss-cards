@@ -1,0 +1,50 @@
+[
+ {
+  "repo": "doorlessai/explainer-video",
+  "fit": "부분",
+  "issue_risk": "낮음",
+  "note": "Claude Code 스킬 구조와 AGENTS.md 구성은 참고할 만하지만 핵심은 Three.js 영상 템플릿이라 내 MCP·백엔드 작업과는 일부만 겹치고, 전체 이슈 2건에 bug 라벨은 없다."
+ },
+ {
+  "repo": "NousResearch/hermes-agent",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "멀티 에이전트 중재 스킬과 스킬 자동 생성 아이디어는 참고할 만하나 전체가 독립 에이전트 플랫폼이라 부품만 가져다 쓸 수 있고, 최근 이슈에 버그성 제목이 섞여 있지만 bug 라벨은 없고 전체 이슈 건수만 패킷에 있어 열린 이슈 규모는 확인 필요하다."
+ },
+ {
+  "repo": "sybil-solutions/inference-optimisation-skill",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "Claude Code용 SKILL.md 형식이라 구조는 참고할 만하지만 내용이 로컬 LLM 서빙 속도 튜닝에 한정되고, ceiling.py의 동시성 중복 계산 같은 계산 오류 이슈가 반복 보고되어 있다."
+ },
+ {
+  "repo": "walidboulanouar/freefall",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "macOS 음성·화면 에이전트 앱이라 Claude Code·MCP 작업에 바로 쓰기는 어렵고 안전 게이트·결정 모델 분리 같은 설계 아이디어만 참고할 수 있으며, 전체 이슈 96건 중 설치·brain 동작 불량 보고가 같은 날 여럿 올라와 있다."
+ },
+ {
+  "repo": "BaaRai/ARTEX",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "플래너와 워커가 의도를 나눠 실행하고 승인 게이트와 예산 제한을 두는 멀티 에이전트 구조는 참고할 만하지만 본업은 자동 침투 테스트라 내 작업에 바로 쓰기 어렵고, 열린 bug 라벨 35개와 워커 하트비트·요청 타임아웃 이슈가 최근 올라와 있다."
+ },
+ {
+  "repo": "PopostAI/popost",
+  "fit": "부분",
+  "issue_risk": "중간",
+  "note": "CLAUDE.md·AGENTS.md와 SKILL.md로 여러 에이전트에 붙는 스킬 구성은 참고할 만하지만 핵심 기능이 소셜 영상·이미지 리메이크라 내 작업과 직접 겹치지 않고, 패킷의 이슈 목록이 비어 있어 이슈 관리 상태는 패킷에 근거 없음."
+ },
+ {
+  "repo": "yetone/magpie",
+  "fit": "적합",
+  "issue_risk": "높음",
+  "note": "Claude Code·Codex 등 여러 에이전트에 구독을 묶어 쓰는 로컬 게이트웨이라 내 작업에 바로 쓸 수 있으나, 열린 bug 라벨 334개에 최근 GUI 테스트 실패 이슈 3건과 Gemini 중계 호환성 회귀 버그가 겹쳐 열린 버그가 반복되므로 이슈 위험은 높음이다(이슈는 모두 당일 등록이라 관리는 활발하고, 패킷의 전체 9806개는 열린+닫힌 합계라 근거로 쓰지 않았다)."
+ },
+ {
+  "repo": "51bodila/awesome-chatgpt-trading",
+  "fit": "부적합",
+  "issue_risk": "낮음",
+  "note": "퀀트 트레이딩 학습 자료와 ChatGPT·Codex 기반 매매 에이전트 모음이라 Claude Code·MCP·백엔드 작업과 겹치지 않고, 패킷상 이슈는 전체 0개·열린 bug 0개다."
+ }
+]

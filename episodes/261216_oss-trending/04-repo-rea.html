@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>04 REPO 02 · morluto/rea</title>
+<link rel="stylesheet" href="../../inputs/design/styles/card.css">
+<style>
+  /* 한국어 단어 중간 줄바꿈 방지 (레포 이름은 아래 break-all 유지) */
+  body { word-break: keep-all; overflow-wrap: break-word; }
+  .eyebrow { margin-bottom: 18px; }
+  .repo-name {
+    font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+    word-break: break-all;
+    margin-bottom: 16px;
+  }
+  .repo-what {
+    font-size: 28px;
+    font-weight: 600;
+    color: #D4D4D4;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+  }
+  .token-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .token-row {
+    padding: 24px 30px;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-elevated);
+    position: relative;
+  }
+  .token-row.good { background: var(--good-bg); border-color: var(--good-border); }
+  .token-row.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+  .token-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .token-label {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #E5E5E5;
+  }
+  .token-multi {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-feature-settings: "tnum";
+  }
+  .token-row.good .token-multi { color: var(--good-text); }
+  .token-row.bad .token-multi { color: #FF8A5C; }
+  .token-note {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .ctrl {
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    text-align: center;
+  }
+  .ctrl .num {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+  }
+  .ctrl .name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .ctrl .name.overlap { font-size: 21px; line-height: 1.35; }
+  .ctrl .sub {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header class="card-header">
+    <div class="card-header-left">
+      <img src="../../inputs/design/logo.svg" class="logo" alt="GitHub">
+      <span class="label">오픈소스 트렌딩 데일리</span>
+    </div>
+    <div class="card-header-right">#2026.12.16 GitHub Trending</div>
+  </header>
+
+  <div class="page-number">04</div>
+
+  <section class="card-body">
+    <div class="eyebrow">REPO 02 · 편입 후보</div>
+    <h2 class="repo-name">morluto/rea</h2>
+    <p class="repo-what">코딩 에이전트가 앱과 바이너리를 분석하게 하는 MCP 연동 도구입니다.</p>
+
+    <div class="token-compare">
+      <div class="token-row good">
+        <div class="token-row-head">
+          <div class="token-label">왜 지금 뜨나</div>
+          <div class="token-multi">+1일 +1,142 · +7일 쌓는 중</div>
+        </div>
+        <div class="token-note">일간 트렌딩 9위로, 하루 별이 1,142개 늘었습니다.</div>
+      </div>
+      <div class="token-row bad">
+        <div class="token-row-head">
+          <div class="token-label">써도 되나 · 주의점</div>
+          <div class="token-multi">편입 후보</div>
+        </div>
+        <div class="token-note">적합도가 '부분'이라 내 작업과 일부만 겹칩니다. 열린 bug 라벨 31개가 있고, 보안 이슈와 덮어쓰기 데이터 손실 버그는 닫힌 상태로 나오지만 언제 닫혔는지는 직접 확인이 필요합니다.</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <div class="num">겹치는 내 작업</div>
+        <div class="name overlap"><span style="white-space:nowrap">Claude Code 확장</span>, <span style="white-space:nowrap">MCP 서버</span>, <span style="white-space:nowrap">백엔드 스택</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="num">적합도</div>
+        <div class="name">부분</div>
+        <div class="sub">에이전트 검토 결과</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">이슈 위험</div>
+        <div class="name">중간</div>
+        <div class="sub">열린 bug 라벨 31개</div>
+      </div>
+      <div class="ctrl">
+        <div class="num">SkillSpector</div>
+        <div class="name">SAFE 0</div>
+        <div class="sub">탐지 범주 없음</div>
+      </div>
+    </div>
+
+    <div class="bottom-banner">
+      써도 되나? 앱 분석이 필요할 때만 — 일부만 겹침
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-[W02] 에이전트 드릴다운 — 산출물: runs/261215/radar/agent_review.json
+[W02] 에이전트 드릴다운 — 산출물: runs/261216/radar/agent_review.json
   PASS  json_valid: OK
-  PASS  command `python3 tools/check_stage.py drilldown` → exit 0 PASS 큐 8개 레포와 판정 8개가 1:1 | PASS fit∈{적합,부분,부적합} · issue_risk∈{낮음,중간,높음} · note 15자 이상 | == drilldown (261215): PASS
+  PASS  command `python3 tools/check_stage.py drilldown` → exit 0 PASS 큐 8개 레포와 판정 8개가 1:1 | PASS fit∈{적합,부분,부적합} · issue_risk∈{낮음,중간,높음} · note 15자 이상 | == drilldown (261216): PASS
   PASS  review: APPROVE 리뷰 확인
