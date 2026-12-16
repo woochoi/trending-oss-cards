@@ -30,6 +30,10 @@ description: 승인된 plan.md 로 다크+오렌지 스타일(1080×1350, Preten
    - 설명 줄의 제품명(`Claude Code` 등)도 nowrap span 으로 묶는다. 줄이 바뀔 수 있는 나열은 `·` 대신 쉼표로 쓴다 (예: `CLI, MCP 서버, Claude Code 플러그인`)
    - content.md 원고도 카드와 같은 글자로 쓴다 (영문 뒤 조사는 붙여 쓰기: `Claude Code로`, `macOS의`)
 4-2. 마무리 카드(CTA): 예시 틀의 팔로우·구독 버튼(`follow-btn`)은 옮기지 않는다 — 제목·부제·하단 배너만 (artifacts/lessons.md)
+4-3. 최근 소개 레포 (261216 사람 결정 — 같은 레포 연속 게시 금지, topic-selection 3~6):
+   - plan.md '## 카드 구성'에 `다시 뜨는 레포:` 줄이 있으면 정리 카드(07) 아래쪽에 한 줄로 그대로 옮긴다. 예: `다시 뜨는 레포: stablyai/orca (12/15 소개) · morluto/rea (12/15 소개)`
+   - **이 줄에는 +1일·+7일 숫자나 순위를 쓰지 않는다.** 카드 숫자 검사(check_stage cards)는 선정 레포의 숫자만 허용해서, 다른 레포 숫자는 FAIL 이 된다. 숫자가 필요하면 캡션에만 candidates.json 값 그대로 쓴다
+   - 선정 표의 한 줄 이유가 `다시 소개(마지막 YYMMDD)` 로 시작하는 레포는 그 레포 카드 eyebrow 옆에 '다시 소개' 배지를 달고, 지난번과 다른 각도(새 릴리스·증가 추세·이슈 변화)를 한 줄 넣는다
 5. content.md 에 '## 카드' (카드별 원고), '## 캡션' (인스타 본문 + 해시태그 10개 이내), '## 출처' (선정 레포마다 `https://github.com/owner/repo` · `runs/{cycle}/radar/candidates.json`) 를 쓴다
 6. python3 tools/check_stage.py cards 로 숫자·차단 레포·구조를 먼저 확인하고 고친다
 7. python3 tools/trace.py W04 write "<카드 n장, 레포 …>" --why "카드 작성" 후 python3 scripts/check_deliverable.py W04

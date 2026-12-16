@@ -240,6 +240,7 @@ gh run view <실행 ID> -R <계정>/trending-oss-cards --log-failed   # 실패�
 | `tools/check_stage.py <단계>` | 모든 단계 | 단계 산출물 + `candidates.json` | PASS/FAIL 줄 + 종료 코드 | 차단 레포·지어낸 숫자·구조 오류를 FAIL 로 | 읽기 전용 |
 | `tools/render_png.py` | W05 | 카드 HTML | PNG + `render.json`(넘침·잘림·폰트) | Playwright 없으면 exit 2 + 설치 안내, 넘침은 기록해 W04 로 되돌림 | `.venv` 안에서만 |
 | `tools/trace.py` | 모든 도구 호출 뒤 | 단계·도구·이유·요약 | `runs/<c>/trace.jsonl` | — | 하네스 파일만 |
+| `tools/recent_featured.py` | W03 선정 전 | 주기, 지난 7일 `runs/*/plan.md` '## 선정' 표 | 최근 소개 레포·마지막 소개 주기·오늘 판정·+1일 (표 또는 `--json`) | 표를 못 읽은 주기는 건너뛰고 경고, 지난 주기 없으면 빈 목록 | 읽기 전용 |
 | `tools/report_run.py` | 루프마다 | trace·cost·상태·리뷰 | `runs/<c>/report.html` (+ 카드 한 페이지 보기) | — | 하네스 파일만 |
 | `scripts/work_gate.py` | 상태 전이 | `start / precheck / verify / approve / block / cycle` | `work_items.json` | 기준 미충족이면 FAIL + FIX 안내 | `approve`·`cycle` 은 **사람만** (훅·settings deny 로 에이전트 차단) |
 | `tools/build_site.py`·`ci_summary.py` | Actions | 저장된 결과 | Pages 사이트, Actions 요약 | — | 읽기 전용 |

@@ -32,6 +32,7 @@ UNATTENDED_ALLOW = [
     "Bash(python3 tools/radar_step.py html:*)", "Bash(python3 tools/trace.py:*)",
     "Bash(python3 tools/check_stage.py:*)", "Bash(python3 tools/report_run.py:*)",
     "Bash(python3 tools/check_env.py:*)", "Bash(.venv/bin/python tools/render_png.py:*)",
+    "Bash(python3 tools/recent_featured.py:*)",
     "Bash(python3 scripts/work_gate.py:*)", "Bash(python3 scripts/check_deliverable.py:*)",
     "Bash(tail:*)", "Bash(head:*)", "Bash(echo:*)", "Bash(cat:*)", "Bash(wc:*)", "Bash(grep:*)",
     "Bash(ls:*)", "Bash(sort:*)",
